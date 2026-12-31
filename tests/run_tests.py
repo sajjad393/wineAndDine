@@ -73,14 +73,21 @@ def main():
                 expect(bad_alt == 0, f"images without alt: {bad_alt}")
             check("home/brand/links/images", t_home)
 
-            def t_static_hero():
-                expect(pg.locator("#hero3dCanvas").count() == 0, "hero 3D canvas still present")
-                expect(pg.locator('script[src="hero3d.js"]').count() == 0, "hero animation script still present")
-                for selector in (".hero-hoodie", ".chip", ".spin-badge svg", ".scroll-hint i", ".eyebrow i"):
+            def t_real_person_hero():
+                expect(pg.locator(".hero-model img").count() == 1, "real-person hero photo missing")
+                expect(pg.locator(".hero-model img").get_attribute("src") == "images/model-black.jpg", "wrong hero photo")
+                expect(pg.locator(".hero-model img").evaluate("img => img.complete && img.naturalWidth > 0"), "hero photo did not load")
+                expect(pg.locator(".hero-hoodie").count() == 0, "old illustrated hero still present")
+                expect(pg.locator("#hero3dCanvas").count() == 0, "old hero canvas still present")
+                expect("final mockup approval" in pg.locator(".hero-model-note").inner_text(), "mockup disclaimer missing")
+                image_box = pg.locator(".hero-model img").bounding_box()
+                note_box = pg.locator(".hero-model-note").bounding_box()
+                expect(note_box["y"] >= image_box["y"] + image_box["height"] - 2, "hero caption is not below the photo")
+                for selector in (".scroll-hint i", ".eyebrow i"):
                     animation = pg.locator(selector).first.evaluate("e => getComputedStyle(e).animationName")
                     expect(animation == "none", f"{selector} still animates: {animation}")
                 expect("5,400" in pg.locator(".hero-stats").inner_text(), "hero static count missing")
-            check("static hero (no 3D scene or animation)", t_static_hero)
+            check("real-person hero above 3D/2D", t_real_person_hero)
 
             def t_viewer():
                 pg.locator("#view3d").scroll_into_view_if_needed(); pg.wait_for_timeout(2200)
@@ -186,6 +193,7 @@ def main():
             mp.on("pageerror", lambda e: errors.append("mobile: " + str(e)))
             mp.goto(base + "/", wait_until="commit"); mp.wait_for_timeout(4500)
             def t_mobile():
+                expect(mp.locator(".hero-model img").count() == 1, "mobile real-person hero photo missing")
                 overflow = mp.evaluate("document.documentElement.scrollWidth")
                 expect(overflow <= 391, f"mobile horizontal overflow: {overflow}")
                 mp.locator(".stage3d-wrap").scroll_into_view_if_needed(); mp.wait_for_timeout(2200)

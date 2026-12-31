@@ -100,16 +100,11 @@ nav.scrolled{background:rgba(10,10,11,.82);backdrop-filter:blur(14px);border-bot
 .hero-stats b{font-size:27px;font-weight:900;display:block;letter-spacing:-.02em}
 .hero-stats b i{font-style:normal;color:var(--lime)}
 .hero-stats span{font-size:12px;color:var(--mut);letter-spacing:.08em;text-transform:uppercase}
-.hero-stage{position:relative;display:flex;justify-content:center}
-.hero-hoodie{width:min(480px,88%);filter:drop-shadow(0 40px 60px rgba(0,0,0,.55))}
-.chip{position:absolute;background:rgba(20,20,22,.85);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:14px;padding:10px 16px;font-size:13px;font-weight:700;display:flex;gap:8px;align-items:center;box-shadow:0 16px 34px rgba(0,0,0,.4);z-index:3}
-.chip small{color:var(--mut);font-weight:500;display:block;font-size:11px}
-.chip.c1{top:6%;left:-2%}
-.chip.c2{bottom:16%;right:-3%}
-@media(max-width:920px){.chip{display:none}}
-.spin-badge{position:absolute;bottom:-6px;left:2%;width:128px;height:128px;z-index:3}
-.spin-badge svg{width:100%;height:100%}
-.spin-badge .core{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:26px}
+.hero-stage{position:relative;display:flex;justify-content:center;align-items:center;min-width:0}
+.hero-model{display:block;width:min(460px,100%);margin:0 auto}
+.hero-model img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:28px;box-shadow:0 30px 80px rgba(0,0,0,.45);object-position:center top}
+.hero-model-note{margin-top:12px;text-align:center;color:var(--mut);font-size:11px;letter-spacing:.04em}
+@media(max-width:920px){.hero-model{width:min(400px,100%)}}
 @keyframes spin{to{transform:rotate(360deg)}}
 .scroll-hint{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);color:var(--mut);font-size:11px;letter-spacing:3px;text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:8px}
 .scroll-hint i{width:1px;height:38px;background:linear-gradient(var(--lime),transparent)}
@@ -428,26 +423,9 @@ footer{border-top:1px solid var(--line);padding:60px 0 0;overflow:hidden}
         <div><b>4.9<i>★</i></b><span>2,300+ reviews</span></div>
       </div>
     </div>
-    <div class="hero-stage">
-      <svg class="hero-hoodie" viewBox="0 0 500 500">
-        <defs><linearGradient id="hs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient></defs>
-        <path d="M172 88 C172 38 328 38 328 88 L346 138 L154 138 Z" fill="#000" opacity=".3"/>
-        <path class="hfill" d="M160 122 L88 162 L52 322 L112 338 L136 262 L136 432 L364 432 L364 262 L388 338 L448 322 L412 162 L340 122 C322 158 178 158 160 122 Z" fill="#191919" stroke="rgba(255,255,255,.2)" stroke-width="3"/>
-        <path d="M160 122 L88 162 L52 322 L112 338 L136 262 L136 432 L364 432 L364 262 L388 338 L448 322 L412 162 L340 122 C322 158 178 158 160 122 Z" fill="url(#hs)"/>
-        <ellipse cx="250" cy="122" rx="58" ry="34" fill="rgba(0,0,0,.5)"/>
-        <path d="M182 342 L318 342 L342 428 L158 428 Z" fill="rgba(0,0,0,.25)" stroke="rgba(255,255,255,.18)" stroke-width="3"/>
-        <line x1="232" y1="150" x2="226" y2="205" stroke="#eee" stroke-width="5" stroke-linecap="round"/>
-        <line x1="268" y1="150" x2="274" y2="205" stroke="#eee" stroke-width="5" stroke-linecap="round"/>
-        <circle cx="226" cy="209" r="5" fill="#eee"/><circle cx="274" cy="209" r="5" fill="#eee"/>
-        <text x="250" y="278" text-anchor="middle" font-size="33" font-weight="900" fill="#d6ff3f" font-family="Arial Black,Arial" letter-spacing="1">YOUR TEXT</text>
-      </svg>
-      <div class="chip c1">🧶<span>320 GSM Fleece<small>Premium heavy fabric</small></span></div>
-      <div class="chip c2">🚚<span>2–4 Days<small>Cash on Delivery</small></span></div>
-      <div class="spin-badge">
-        <svg viewBox="0 0 200 200"><defs><path id="circ" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>
-        <text fill="#d6ff3f" font-size="19.5" font-weight="800" letter-spacing="4"><textPath href="#circ">CUSTOM PRINTED HOODIES • NO MINIMUM • </textPath></text></svg>
-        <div class="core">✦</div>
-      </div>
+    <div class="hero-stage hero-model">
+      <img src="images/model-black.jpg" width="1752" height="2336" alt="Illustrative model wearing a black hoodie" fetchpriority="high">
+      <div class="hero-model-note">Illustrative fit reference · final mockup approval required</div>
     </div>
   </div>
   <div class="scroll-hint">Scroll<i></i></div>
