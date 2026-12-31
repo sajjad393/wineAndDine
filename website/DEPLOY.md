@@ -1,26 +1,33 @@
-# Wine&Dine® — Deploy Guide (Static-Photo Release)
+# Wine&Dine® — Deploy Guide (Premium Editorial Release)
 
-This folder (`website/`) contains a static-site release. It can deploy as-is to Vercel, Netlify, Cloudflare Pages, or any static host. No build step. **Release approval for the current photo set and draft was recorded from the user in Arena on 2026-12-31.**
+This folder (`website/`) contains a static site with no build step. **Release approval for the premium editorial redesign was recorded from the user in Arena on 2026-12-31.**
+
+## Release status
+- Design direction: warm ivory, ink, and deep wine; serif editorial headlines; asymmetric photography; restrained rules.
+- Confirmed scope: Kids retains the original 2D fit illustration; decorative CSS animations and transitions are removed.
+- Premium editorial redesign approval: recorded from the user in Arena on 2026-12-31; independent photo representation/consent verification remains undocumented.
+- Photography remains provisional and is documented in `../docs/image-credits.md`.
 
 ## Files
 | File | Purpose |
 |---|---|
-| `index.html` | The static-photo storefront release (provisional stock-photo hero/showcase, photo studio, cart, order form) |
-| `images/model-*.jpg` | Provisional Pexels photography; independent representation/consent verification is undocumented (see `../docs/image-credits.md`) |
-| `admin.html` | Orders dashboard (reads orders — see *Orders & Admin* below) |
+| `index.html` | Premium editorial storefront and photo customizer |
+| `images/model-*.jpg` | Provisional Pexels photography; independent representation/consent verification is undocumented |
+| `admin.html` | Orders dashboard with matching editorial styling |
+| `404.html` | Editorial not-found page |
 | `vercel.json` | Vercel config (clean URLs + caching) |
-| `robots.txt`, `sitemap.xml`, `404.html` | SEO basics |
+| `robots.txt`, `sitemap.xml` | SEO basics |
 
-## Deploy to Vercel (recommended, ~5 minutes)
-1. Create/push a Git repo containing this folder, **or** drag-and-drop this folder in the Vercel dashboard ("Add New → Project → Upload").
-2. Framework preset: **Other**. Build command: **(none)**. Output directory: **this folder / `.`**.
-3. Deploy. You get a `*.vercel.app` URL immediately.
-4. *(Owner)* Add custom domain `winedine.pk` in Project → Settings → Domains, then add the DNS record Vercel shows at your registrar.
-5. Note: the Vercel connector app must be turned **on** for this conversation before the agent can deploy via connector.
+## Deploy to Vercel
+1. Commit and push the approved redesign to the intended branch.
+2. Use the existing `wine-and-dine` project, rooted at `website/`, or upload this folder as a static project.
+3. Framework preset: **Other**. Build command: **(none)**. Output directory: **this folder / `.`**.
+4. Deploy and verify the production URL. Add custom domain `winedine.pk` only when approved.
+5. The Vercel connector app must be turned **on** for this conversation before the agent can deploy via connector.
 
-## Before going public (owner checklist)
-- [x] Release approval recorded from the user in Arena on 2026-12-31 for the current photo candidates and this static-photo draft; independent representation/consent verification remains undocumented (see `../docs/image-credits.md`).
-- [x] User approved commit, push, and deployment of this draft on 2026-12-31.
+## Release checklist for this redesign
+- [x] Reviewed the premium editorial storefront, customizer, admin dashboard, and mobile layouts.
+- [x] User approved commit, push, and deployment on 2026-12-31.
 - [x] Kids scope confirmed: retain the original 2D Kids fit illustration; no child photo candidate is used.
 - [x] Motion scope confirmed: remove all decorative CSS animations and transitions for the static presentation.
 - [ ] Replace the placeholder email `hello@winedine.pk` (footer + `WD_CONFIG.email` in `index.html`) with the real inbox.
