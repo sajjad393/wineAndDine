@@ -10,7 +10,7 @@ import json, os, subprocess, sys, time, urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SITE = ROOT / "hoodlab-masterpiece"
+SITE = ROOT / "website"
 BASE = os.environ.get("TEST_BASE_URL", "").rstrip("/")
 
 results = []
@@ -53,7 +53,10 @@ def main():
     errors = []
     try:
         with sync_playwright() as p:
-            browser = p.chromium.launch(args=["--use-gl=swiftshader"])
+            launch_options = {"args": ["--use-gl=swiftshader", "--enable-unsafe-swiftshader"]}
+            if os.environ.get("CHROMIUM_EXECUTABLE"):
+                launch_options["executable_path"] = os.environ["CHROMIUM_EXECUTABLE"]
+            browser = p.chromium.launch(**launch_options)
             ctx = browser.new_context(viewport={"width": 1300, "height": 900})
             pg = ctx.new_page()
             pg.on("pageerror", lambda e: errors.append(str(e)))
@@ -70,10 +73,14 @@ def main():
                 expect(bad_alt == 0, f"images without alt: {bad_alt}")
             check("home/brand/links/images", t_home)
 
-            def t_hero3d():
-                box = pg.locator("#hero3dCanvas").bounding_box()
-                expect(box and box["width"] > 100 and box["height"] > 100, f"hero canvas {box}")
-            check("hero 3D canvas present", t_hero3d)
+            def t_static_hero():
+                expect(pg.locator("#hero3dCanvas").count() == 0, "hero 3D canvas still present")
+                expect(pg.locator('script[src="hero3d.js"]').count() == 0, "hero animation script still present")
+                for selector in (".hero-hoodie", ".chip", ".spin-badge svg", ".scroll-hint i", ".eyebrow i"):
+                    animation = pg.locator(selector).first.evaluate("e => getComputedStyle(e).animationName")
+                    expect(animation == "none", f"{selector} still animates: {animation}")
+                expect("5,400" in pg.locator(".hero-stats").inner_text(), "hero static count missing")
+            check("static hero (no 3D scene or animation)", t_static_hero)
 
             def t_viewer():
                 pg.locator("#view3d").scroll_into_view_if_needed(); pg.wait_for_timeout(2200)
@@ -109,14 +116,14 @@ def main():
             check("add-to-cart + persistence", t_cart)
 
             def t_checkout():
-                with pg.expect_popup(timeout=10000) as pop_info:
-                    pg.get_by_role("button", name="Checkout via WhatsApp").click()
-                pop = pop_info.value
-                url = pop.url
+                pg.evaluate("(() => { window.__testWhatsApp = []; window.open = (url) => { window.__testWhatsApp.push(url); return null; }; return true; })()")
+                pg.get_by_role("button", name="Checkout via WhatsApp").click(); pg.wait_for_timeout(500)
+                urls = pg.evaluate("window.__testWhatsApp")
+                expect(len(urls) == 1, f"checkout WhatsApp URLs: {urls}")
+                url = urls[0]
                 from urllib.parse import unquote
-                expect("923149783282" in url and ("wa.me" in url or "api.whatsapp.com" in url), f"checkout popup url: {url[:120]}")
-                expect("WD-1001" in unquote(url) or "WD-1001" in pg.evaluate("localStorage.getItem('wd_orders')||''"), "order id missing")
-                pop.close()
+                expect("923149783282" in url and ("wa.me" in url or "api.whatsapp.com" in url), f"checkout WhatsApp url: {url[:120]}")
+                expect("WD-1001" in unquote(url), "order id missing from WhatsApp URL")
                 orders = pg.evaluate("JSON.parse(localStorage.getItem('wd_orders')||'[]').length")
                 expect(orders >= 1, f"orders saved: {orders}")
             check("checkout -> order saved + WhatsApp", t_checkout)
@@ -144,11 +151,11 @@ def main():
                 pg.fill("#fDesign", "TEST DESIGN PLEASE")
                 btn = pg.locator('#orderForm button[type="submit"]')
                 btn.scroll_into_view_if_needed(); pg.wait_for_timeout(600)
-                with pg.expect_popup(timeout=10000) as pop_info:
-                    pg.evaluate("document.querySelector('#orderForm button[type=submit]').click()")
-                pop = pop_info.value
-                expect("923149783282" in pop.url and ("wa.me" in pop.url or "api.whatsapp.com" in pop.url), f"form popup: {pop.url[:100]}")
-                pop.close(); pg.wait_for_timeout(600)
+                pg.evaluate("document.querySelector('#orderForm button[type=submit]').click()"); pg.wait_for_timeout(500)
+                urls = pg.evaluate("window.__testWhatsApp")
+                expect(len(urls) >= 2, f"form WhatsApp URLs: {urls}")
+                url = urls[-1]
+                expect("923149783282" in url and ("wa.me" in url or "api.whatsapp.com" in url), f"form WhatsApp url: {url[:100]}")
                 expect(pg.locator("#successMsg").is_visible(), "success message not visible")
                 n = pg.evaluate("JSON.parse(localStorage.getItem('wd_orders')||'[]').length")
                 expect(n >= 2, f"orders after form: {n}")
@@ -182,7 +189,7 @@ def main():
                 overflow = mp.evaluate("document.documentElement.scrollWidth")
                 expect(overflow <= 391, f"mobile horizontal overflow: {overflow}")
                 mp.locator(".stage3d-wrap").scroll_into_view_if_needed(); mp.wait_for_timeout(2200)
-                shot = "tests/_mobile_stage.png"
+                shot = "/tmp/wine-test-mobile-stage.png"
                 mp.locator(".stage3d-wrap").screenshot(path=shot)
                 size = Path(shot).stat().st_size
                 expect(size > 8000, f"mobile 3D stage screenshot too small/blank: {size}B")

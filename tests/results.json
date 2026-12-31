@@ -1,5 +1,5 @@
 {
-  "base": "http://127.0.0.1:8011",
+  "base": "http://127.0.0.1:8012",
   "passed": 12,
   "failed": 0,
   "checks": [
@@ -9,7 +9,7 @@
       "detail": ""
     },
     {
-      "name": "hero 3D canvas present",
+      "name": "static hero (no 3D scene or animation)",
       "pass": true,
       "detail": ""
     },

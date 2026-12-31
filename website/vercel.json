@@ -8,7 +8,7 @@
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400, immutable" }]
     },
     {
-      "source": "/(hero3d.js|hoodie3d.js)",
+      "source": "/hoodie3d.js",
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=3600" }]
     }
   ]
