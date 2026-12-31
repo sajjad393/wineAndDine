@@ -1,6 +1,6 @@
 {
   "base": "http://127.0.0.1:8012",
-  "passed": 12,
+  "passed": 13,
   "failed": 0,
   "checks": [
     {
@@ -15,6 +15,11 @@
     },
     {
       "name": "3D viewer interactions",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "3D text colour presets + custom picker",
       "pass": true,
       "detail": ""
     },

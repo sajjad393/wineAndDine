@@ -174,7 +174,7 @@ function init(){
   artTex.anisotropy = renderer.capabilities.getMaxAnisotropy();
   artTex.colorSpace = THREE.SRGBColorSpace;
 
-  const state = { text:'YOUR TEXT', color:'#d6ff3f', font:'bold', img:null, print:'DTF Print' };
+  const state = { text:'YOUR TEXT', color:document.getElementById('textColor3d')?.value || '#d6ff3f', font:'bold', img:null, print:'DTF Print' };
   const FONTMAP = {
     bold:    s=>`900 ${s}px "Arial Black", Arial, sans-serif`,
     serif:   s=>`italic 700 ${s}px Georgia, serif`,
@@ -202,6 +202,7 @@ function init(){
       actx.fillText(state.text, 512, 322);
     }
     artTex.needsUpdate = true;
+    wrap.dataset.textColor = state.color;
   }
 
   function printPlane(w, h, bend){
@@ -330,7 +331,11 @@ function init(){
     mainText.value = e.target.value;
     mainText.dispatchEvent(new Event('input', { bubbles:true }));
   });
-  document.querySelectorAll('#textColors .pill').forEach(b=>b.addEventListener('click', ()=>{ state.color = b.dataset.tc; drawArt(); }));
+  window.addEventListener('wd:text-color', e=>{
+    if(!e.detail?.color) return;
+    state.color = e.detail.color;
+    drawArt();
+  });
   document.querySelectorAll('#fontPills .pill').forEach(b=>b.addEventListener('click', ()=>{
     const f = b.dataset.font || '';
     stateO.font = f.includes('Georgia') ? 'serif' : f.includes('Courier') ? 'mono' : f.includes('Impact') ? 'college' : (b.dataset.weight==='400' && f.includes('Arial') && !f.includes('Black')) ? 'minimal' : 'bold';

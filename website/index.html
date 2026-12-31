@@ -143,15 +143,27 @@ html.js .reveal.in{opacity:1;transform:none}
 @media(max-width:680px){.zoom3d{right:8px}.zoom3d .hud-btn{width:40px;height:40px;font-size:19px}}
 .drag-hint{position:absolute;top:18px;left:50%;transform:translateX(-50%);background:rgba(14,14,16,.7);backdrop-filter:blur(8px);border:1px solid var(--line);color:#cfcfc8;font-size:12px;font-weight:700;letter-spacing:.06em;padding:9px 18px;border-radius:999px;z-index:5;pointer-events:none;white-space:nowrap}
 @media(max-width:680px){.drag-hint{display:none}}
-.bar3d{position:absolute;left:50%;transform:translateX(-50%);bottom:18px;z-index:6;background:rgba(13,13,15,.82);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:22px;padding:16px 20px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;justify-content:center;max-width:calc(100% - 28px)}
+.bar3d{position:absolute;left:50%;transform:translateX(-50%);bottom:18px;z-index:6;background:rgba(13,13,15,.82);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:22px;padding:16px 20px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;justify-content:center;width:calc(100% - 28px);max-width:calc(100% - 28px)}
+.bar3d-mobile-hint{display:none}
 .bar3d-scroll{display:contents}
-.bar3d .grp{display:flex;align-items:center;gap:9px;flex:none}
+.grp-controls{display:flex;align-items:center;gap:9px;flex-wrap:nowrap}
+.bar3d .grp{display:flex;flex-direction:column;align-items:flex-start;gap:6px;flex:none}
 .bar3d .grp>span{font-size:10.5px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:#8f8f98}
 .sw3{width:30px;height:30px;border-radius:50%;cursor:pointer;border:2.5px solid rgba(255,255,255,.25);transition:.2s}
 .sw3:hover{transform:scale(1.15)}
 .sw3.active{border-color:var(--lime);transform:scale(1.12)}
 .bar3d input[type=text]{width:165px;padding:10px 14px;border-radius:999px;background:#1d1d21;border:1px solid var(--line);color:#fff;font-size:14px;font-weight:700}
 .bar3d input[type=text]:focus{border-color:var(--lime);outline:none;box-shadow:none}
+.text-color-row{display:flex;align-items:center;gap:8px}
+.text-color-presets{display:flex;align-items:center;gap:6px}
+.text-color-preset{width:28px;height:28px;flex:none;padding:0;border:2px solid rgba(255,255,255,.3);border-radius:50%;background:var(--text-swatch);cursor:pointer;box-shadow:0 0 0 1px rgba(0,0,0,.35)}
+.text-color-preset.active{border-color:#fff;box-shadow:0 0 0 2px var(--lime)}
+.custom-text-color{display:inline-flex;align-items:center;gap:6px;padding:3px 9px 3px 3px;border:1px solid var(--line);border-radius:999px;background:#1d1d21;color:#fff;font-size:11px;font-weight:800;cursor:pointer;white-space:nowrap}
+.custom-text-color input[type=color]{width:28px;height:28px;padding:0;border:0;border-radius:50%;background:transparent;cursor:pointer}
+.custom-text-color input[type=color]::-webkit-color-swatch-wrapper{padding:0}
+.custom-text-color input[type=color]::-webkit-color-swatch{border:2px solid rgba(255,255,255,.35);border-radius:50%}
+.custom-text-color input[type=color]::-moz-color-swatch{border:2px solid rgba(255,255,255,.35);border-radius:50%}
+.bar3d .grp>span output{color:var(--lime);margin-left:5px;letter-spacing:.02em;text-transform:none}
 @media(max-width:680px){
   .stage3d-wrap{height:600px;min-height:520px;border-radius:22px}
   .hud{top:10px;left:10px;right:10px;flex-wrap:wrap}
@@ -159,14 +171,21 @@ html.js .reveal.in{opacity:1;transform:none}
   .hud-btn{padding:10px 10px;font-size:11.5px;white-space:nowrap;min-height:40px}
   .hud .tools{gap:6px;flex-wrap:wrap}
   .bar3d{bottom:10px;padding:10px 12px;gap:8px;border-radius:16px;width:calc(100% - 20px);flex-direction:column;align-items:stretch;flex-wrap:nowrap}
+  .bar3d-mobile-hint{display:block;width:100%;color:#8f8f98;font-size:9px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;text-align:center}
   .bar3d-scroll{display:flex;flex:none;width:100%;min-width:0;gap:10px;align-items:center;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
   .bar3d-scroll>*{flex:none}
   .add3d{width:100%;justify-content:center}
   .bar3d-scroll::-webkit-scrollbar{display:none}
-  .bar3d .grp>span{display:none}
+  .bar3d .grp>span{display:block;width:auto;flex:none;font-size:9px}
+  .bar3d .grp{flex-direction:column;align-items:flex-start;flex-wrap:nowrap;gap:6px}
+  .bar3d .grp-controls{display:flex;align-items:center;gap:7px;flex-wrap:nowrap}
+  .text-color-preset{width:26px;height:26px}
+  .text-color-presets{gap:5px}
+  .custom-text-color{gap:4px;padding-right:7px;font-size:10px}
+  .custom-text-color input[type=color]{width:26px;height:26px}
   .pill3d{padding:11px 14px;font-size:12.5px;min-height:40px}
   .add3d,.upl3d{padding:11px 14px;font-size:12.5px;min-height:40px}
-  .bar3d .grp{flex-wrap:nowrap;gap:7px}
+  .bar3d .grp{flex-wrap:nowrap;gap:6px}
   .bar3d input[type=text]{width:135px;min-height:40px}
   .sw3{width:28px;height:28px}
   .view-toggle button{padding:12px 22px}
@@ -441,7 +460,7 @@ footer{border-top:1px solid var(--line);padding:60px 0 0;overflow:hidden}
   <div class="sec-head reveal">
     <span class="kicker">✦ Real-Time 3D</span>
     <h2>Spin it. <span class="serif">Zoom it.</span><br>Love it in 3D.</h2>
-    <p>Drag to rotate a full 360°, pinch or Ctrl/Cmd+scroll to zoom. Change the colour, type your words, upload your logo — it's printed on the hoodie in true 3D, front or back.</p>
+    <p>Drag to rotate a full 360°, pinch or Ctrl/Cmd+scroll to zoom. Change the hoodie colour, type your words, choose a text colour, or upload your logo — it's printed on the hoodie in true 3D, front or back.</p>
   </div>
   <div class="stage3d-wrap reveal" id="stage3d">
     <div class="hud">
@@ -463,22 +482,44 @@ footer{border-top:1px solid var(--line);padding:60px 0 0;overflow:hidden}
       <p><b style="color:#fff">3D preview isn't available in this browser.</b><br>Your browser or device couldn't load the 3D engine. You can still design your hoodie in the studio below — <a href="#design" style="color:var(--lime);text-decoration:underline">go to the Design Studio</a>.</p>
     </div>
     <div class="bar3d">
+      <div class="bar3d-mobile-hint">Swipe for text, print &amp; price →</div>
       <div class="bar3d-scroll">
-      <div class="grp"><span>Colour</span>
-        <div class="sw3 active" data-color="#191919" data-name="Black" style="background:#191919"></div>
-        <div class="sw3" data-color="#5b5b66" data-name="Charcoal" style="background:#5b5b66"></div>
-        <div class="sw3" data-color="#f2ead8" data-name="Cream" style="background:#f2ead8"></div>
-        <div class="sw3" data-color="#7a1f24" data-name="Maroon" style="background:#7a1f24"></div>
-        <div class="sw3" data-color="#1d2f57" data-name="Navy" style="background:#1d2f57"></div>
-        <div class="sw3" data-color="#3f4a2d" data-name="Olive" style="background:#3f4a2d"></div>
-        <div class="sw3" data-color="#a86a92" data-name="Dusty Pink" style="background:#a86a92"></div>
-        <div class="sw3" data-color="#ffffff" data-name="White" style="background:#ffffff"></div>
+      <div class="grp hoodie-color-grp"><span>Hoodie colour</span>
+        <div class="grp-controls">
+          <div class="sw3 active" data-color="#191919" data-name="Black" style="background:#191919"></div>
+          <div class="sw3" data-color="#5b5b66" data-name="Charcoal" style="background:#5b5b66"></div>
+          <div class="sw3" data-color="#f2ead8" data-name="Cream" style="background:#f2ead8"></div>
+          <div class="sw3" data-color="#7a1f24" data-name="Maroon" style="background:#7a1f24"></div>
+          <div class="sw3" data-color="#1d2f57" data-name="Navy" style="background:#1d2f57"></div>
+          <div class="sw3" data-color="#3f4a2d" data-name="Olive" style="background:#3f4a2d"></div>
+          <div class="sw3" data-color="#a86a92" data-name="Dusty Pink" style="background:#a86a92"></div>
+          <div class="sw3" data-color="#ffffff" data-name="White" style="background:#ffffff"></div>
+        </div>
       </div>
-      <div class="grp"><span>Text</span><input type="text" id="text3d" maxlength="24" value="YOUR TEXT" placeholder="Type here…" aria-label="Hoodie text"></div>
-      <div class="grp"><span>Print</span>
-        <button class="pill3d active" data-place="center">Center</button>
-        <button class="pill3d" data-place="chest">Chest</button>
-        <button class="pill3d" data-place="back">Back</button>
+      <div class="grp text-input-grp"><span>Your text</span><div class="grp-controls"><input type="text" id="text3d" maxlength="24" value="YOUR TEXT" placeholder="Type here…" aria-label="Your text"></div></div>
+      <div class="grp text-color-grp">
+        <span>Text colour <output id="textColor3dName" for="textColor3d" aria-live="polite">Lime</output></span>
+        <div class="text-color-row">
+          <div class="text-color-presets" id="textColors3d" role="group" aria-label="Text colour presets">
+            <button type="button" class="text-color-preset active" data-tc="#d6ff3f" data-name="Lime" style="--text-swatch:#d6ff3f" aria-label="Lime text" aria-pressed="true"></button>
+            <button type="button" class="text-color-preset" data-tc="#ffffff" data-name="White" style="--text-swatch:#ffffff" aria-label="White text" aria-pressed="false"></button>
+            <button type="button" class="text-color-preset" data-tc="#141310" data-name="Black" style="--text-swatch:#141310" aria-label="Black text" aria-pressed="false"></button>
+            <button type="button" class="text-color-preset" data-tc="#ff5a1f" data-name="Orange" style="--text-swatch:#ff5a1f" aria-label="Orange text" aria-pressed="false"></button>
+            <button type="button" class="text-color-preset" data-tc="#ffd23d" data-name="Gold" style="--text-swatch:#ffd23d" aria-label="Gold text" aria-pressed="false"></button>
+            <button type="button" class="text-color-preset" data-tc="#ff7ac3" data-name="Pink" style="--text-swatch:#ff7ac3" aria-label="Pink text" aria-pressed="false"></button>
+          </div>
+          <label class="custom-text-color" for="textColor3d" title="Choose any text colour">
+            <input type="color" id="textColor3d" value="#d6ff3f" aria-label="Custom text colour">
+            <span>Custom</span>
+          </label>
+        </div>
+      </div>
+      <div class="grp print-placement-grp"><span>Print placement</span>
+        <div class="grp-controls">
+          <button class="pill3d active" data-place="center">Center</button>
+          <button class="pill3d" data-place="chest">Chest</button>
+          <button class="pill3d" data-place="back">Back</button>
+        </div>
       </div>
       <div class="grp"><span>Price</span><div class="price3d"><b id="price3d">Rs. 2,499</b><small id="price3dSub">per hoodie × 1</small></div></div>
       <label class="upl3d" for="file3d">⬆ Upload Logo</label>
@@ -870,7 +911,30 @@ $('textInput').addEventListener('input',e=>{
   document.querySelectorAll('.ptext').forEach(t=>t.textContent=v);
   const ht=document.querySelector('.hero-hoodie text');if(ht)ht.textContent=v;
 });
-pillGroup('textColors',b=>document.querySelectorAll('.ptext').forEach(t=>t.setAttribute('fill',b.dataset.tc)));
+let textColor='#d6ff3f',textColorName='Lime';
+function setTextColor(color,name){
+  color=String(color).toLowerCase();
+  const preset=[...document.querySelectorAll('#textColors .pill')].find(b=>b.dataset.tc.toLowerCase()===color);
+  textColor=color;
+  textColorName=preset?(preset.dataset.name||preset.textContent.trim()):(name||'Custom');
+  document.querySelectorAll('.ptext').forEach(t=>t.setAttribute('fill',color));
+  document.querySelectorAll('#textColors .pill, #textColors3d .text-color-preset').forEach(b=>{
+    const active=b.dataset.tc.toLowerCase()===color;
+    b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));
+  });
+  const picker=$('textColor3d');
+  if(picker&&picker.value.toLowerCase()!==color)picker.value=color;
+  const output=$('textColor3dName');
+  if(output)output.textContent=textColorName==='Custom'?color.toUpperCase():textColorName;
+  window.dispatchEvent(new CustomEvent('wd:text-color',{detail:{color:textColor,name:textColorName}}));
+}
+document.querySelectorAll('#textColors .pill, #textColors3d .text-color-preset').forEach(b=>{
+  b.addEventListener('click',()=>setTextColor(b.dataset.tc,b.dataset.name));
+});
+const onCustomTextColor=e=>setTextColor(e.target.value,'Custom');
+$('textColor3d')?.addEventListener('input',onCustomTextColor);
+$('textColor3d')?.addEventListener('change',onCustomTextColor);
+setTextColor($('textColor3d')?.value||'#d6ff3f','Lime');
 pillGroup('fontPills',b=>document.querySelectorAll('.ptext').forEach(t=>{t.setAttribute('font-family',b.dataset.font);t.setAttribute('font-weight',b.dataset.weight)}));
 
 /* placement + view */

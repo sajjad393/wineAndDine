@@ -100,6 +100,24 @@ def main():
                 pg.locator('button[onclick="goView(\'front\')"]').click(); pg.wait_for_timeout(500)
             check("3D viewer interactions", t_viewer)
 
+            def t_text_color():
+                expect(pg.locator("#textColors3d .text-color-preset").count() == 6, "3D text colour presets missing")
+                pg.locator('#textColors3d .text-color-preset[data-tc="#ff7ac3"]').click()
+                pg.wait_for_timeout(300)
+                expect(pg.locator("#textColor3d").input_value() == "#ff7ac3", "preset did not update custom picker")
+                expect(pg.locator(".stage .ptext").get_attribute("fill") == "#ff7ac3", "preset did not update 2D text")
+                expect(pg.locator("#stage3d").get_attribute("data-text-color") == "#ff7ac3", "preset did not update 3D text")
+                pg.locator("#textColor3d").evaluate("el => { el.value = '#123456'; el.dispatchEvent(new Event('input', {bubbles:true})); }")
+                pg.wait_for_timeout(300)
+                expect(pg.locator(".stage .ptext").get_attribute("fill") == "#123456", "custom colour did not update 2D text")
+                expect(pg.locator("#stage3d").get_attribute("data-text-color") == "#123456", "custom colour did not update 3D text")
+                expect("#123456" in pg.locator("#textColor3dName").inner_text().upper(), "custom colour label missing")
+                pg.locator('#textColors .pill[data-tc="#ffffff"]').click()
+                pg.wait_for_timeout(300)
+                expect(pg.locator("#stage3d").get_attribute("data-text-color") == "#ffffff", "2D preset did not sync to 3D")
+                expect(pg.locator("#textColor3d").input_value() == "#ffffff", "2D preset did not sync picker")
+            check("3D text colour presets + custom picker", t_text_color)
+
             def t_studio():
                 pg.locator("#design").scroll_into_view_if_needed(); pg.wait_for_timeout(900)
                 pg.fill("#textInput", "TEST123"); pg.wait_for_timeout(600)
@@ -196,6 +214,11 @@ def main():
                 expect(mp.locator(".hero-model img").count() == 1, "mobile real-person hero photo missing")
                 overflow = mp.evaluate("document.documentElement.scrollWidth")
                 expect(overflow <= 391, f"mobile horizontal overflow: {overflow}")
+                expect(mp.locator(".bar3d-mobile-hint").is_visible(), "mobile toolbar swipe hint missing")
+                mp.locator(".text-color-grp").scroll_into_view_if_needed()
+                scroll_box = mp.locator(".bar3d-scroll").bounding_box()
+                custom_box = mp.locator(".custom-text-color").bounding_box()
+                expect(custom_box["x"] >= scroll_box["x"] - 2 and custom_box["x"] + custom_box["width"] <= scroll_box["x"] + scroll_box["width"] + 2, "mobile custom colour picker is clipped")
                 mp.locator(".stage3d-wrap").scroll_into_view_if_needed(); mp.wait_for_timeout(2200)
                 shot = "/tmp/wine-test-mobile-stage.png"
                 mp.locator(".stage3d-wrap").screenshot(path=shot)
