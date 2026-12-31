@@ -1,35 +1,26 @@
-# Wine&Dine® — Deploy Guide (Premium Editorial Release)
+# Wine&Dine® — Deploy Guide (Ready-to-Deploy Package)
 
-This folder (`website/`) contains a static site with no build step. **Release approval for the premium editorial redesign was recorded from the user in Arena on 2026-12-31.**
-
-## Release status
-- Design direction: warm ivory, ink, and deep wine; serif editorial headlines; asymmetric photography; restrained rules.
-- Confirmed scope: Kids retains the original 2D fit illustration; decorative CSS animations and transitions are removed.
-- Premium editorial redesign approval: recorded from the user in Arena on 2026-12-31; independent photo representation/consent verification remains undocumented.
-- Photography remains provisional and is documented in `../docs/image-credits.md`.
+This folder (`hoodlab-masterpiece/`) is a **complete static website**. It deploys as-is to Vercel, Netlify, Cloudflare Pages, or any static host. No build step.
 
 ## Files
 | File | Purpose |
 |---|---|
-| `index.html` | Premium editorial storefront and photo customizer |
-| `images/model-*.jpg` | Provisional Pexels photography; independent representation/consent verification is undocumented |
-| `admin.html` | Orders dashboard with matching editorial styling |
-| `404.html` | Editorial not-found page |
+| `index.html` | The whole storefront (hero 3D ad, 3D viewer, 2D studio, cart, order form) |
+| `hoodie3d.js` | 3D hoodie viewer (Three.js via CDN) |
+| `hero3d.js` | Hero background 3D ad animation |
+| `images/model-*.jpg` | On-model photos |
+| `admin.html` | Orders dashboard (reads orders — see *Orders & Admin* below) |
 | `vercel.json` | Vercel config (clean URLs + caching) |
-| `robots.txt`, `sitemap.xml` | SEO basics |
+| `robots.txt`, `sitemap.xml`, `404.html` | SEO basics |
 
-## Deploy to Vercel
-1. Commit and push the approved redesign to the intended branch.
-2. Use the existing `wine-and-dine` project, rooted at `website/`, or upload this folder as a static project.
-3. Framework preset: **Other**. Build command: **(none)**. Output directory: **this folder / `.`**.
-4. Deploy and verify the production URL. Add custom domain `winedine.pk` only when approved.
-5. The Vercel connector app must be turned **on** for this conversation before the agent can deploy via connector.
+## Deploy to Vercel (recommended, ~5 minutes)
+1. Create/push a Git repo containing this folder, **or** drag-and-drop this folder in the Vercel dashboard ("Add New → Project → Upload").
+2. Framework preset: **Other**. Build command: **(none)**. Output directory: **this folder / `.`**.
+3. Deploy. You get a `*.vercel.app` URL immediately.
+4. *(Owner)* Add custom domain `winedine.pk` in Project → Settings → Domains, then add the DNS record Vercel shows at your registrar.
+5. Note: the Vercel connector app must be turned **on** for this conversation before the agent can deploy via connector.
 
-## Release checklist for this redesign
-- [x] Reviewed the premium editorial storefront, customizer, admin dashboard, and mobile layouts.
-- [x] User approved commit, push, and deployment on 2026-12-31.
-- [x] Kids scope confirmed: retain the original 2D Kids fit illustration; no child photo candidate is used.
-- [x] Motion scope confirmed: remove all decorative CSS animations and transitions for the static presentation.
+## Before going public (owner checklist)
 - [ ] Replace the placeholder email `hello@winedine.pk` (footer + `WD_CONFIG.email` in `index.html`) with the real inbox.
 - [ ] Confirm WhatsApp number `923149783282` is the business WhatsApp Business number; set profile photo/catalogue in the WhatsApp Business app.
 - [ ] Update `https://winedine.pk/` URLs in `robots.txt` / `sitemap.xml` if the final domain differs.
@@ -48,13 +39,13 @@ This folder (`website/`) contains a static site with no build step. **Release ap
 Checkout messages state COD / JazzCash / EasyPaisa. Share the JazzCash/EasyPaisa number in the WhatsApp reply, verify the screenshot, then mark the order **Design Approved** in Admin. A payment gateway (Phase 4b) needs business registration — only when volume justifies it.
 
 ## Automated tests
-From the project root (`/home/user/wineAndDine`):
+From the project root (`/home/user`):
 ```
 python3 tests/run_tests.py
 ```
-Spins up a local server on port 8011 and runs the full Playwright suite (desktop + mobile): page load, local static photography, photo-studio interactions, cart→order→admin flow, size chart, overflow and link checks. Exits non-zero on any failure. Optional environment: `TEST_BASE_URL=http://localhost:8000` for an existing server and `CHROMIUM_EXECUTABLE=/path/to/chrome` for an existing browser binary.
+Spins up a local server on port 8011 and runs the full Playwright suite (desktop + mobile): page load, 3D canvases, studio interactions, cart→order→admin flow, size chart, overflow and link checks. Exits non-zero on any failure. Optional env: `TEST_BASE_URL=http://localhost:8000` to test a deployed URL instead.
 
 ## Local preview
 ```
-cd website && python3 -m http.server 8000 --bind 0.0.0.0
+cd hoodlab-masterpiece && python3 -m http.server 8000 --bind 0.0.0.0
 ```

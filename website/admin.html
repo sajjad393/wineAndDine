@@ -3,68 +3,38 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Wine&amp;Dine® — Admin / Orders</title>
+<title>Wine&Dine® — Admin (Orders)</title>
 <style>
-:root{--paper:#f4f0e7;--paper-light:#fbf8f1;--paper-deep:#e9e1d4;--ink:#1d1c19;--muted:#747065;--wine:#741f35;--line:#d5ccbd;--serif:Georgia,"Times New Roman",serif;--sans:"Helvetica Neue",Arial,sans-serif}
-*{margin:0;padding:0;box-sizing:border-box}
-html{overflow-x:hidden}
-body{font-family:var(--sans);background:var(--paper);color:var(--ink);line-height:1.55}
-.wrap{max-width:1240px;margin:0 auto;padding:0 32px 60px}
-.admin-top{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 0;border-bottom:1px solid var(--line)}
-.admin-brand{font-family:var(--serif);font-size:25px;letter-spacing:-.055em;color:var(--ink)}
-.admin-brand span{color:var(--wine);font-style:italic}
-.admin-brand sup{font-family:var(--sans);font-size:9px;vertical-align:top;margin-left:3px}
-.back-link{color:var(--wine);font-size:10px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;border-bottom:1px solid var(--wine);padding-bottom:4px}
-.admin-heading{padding:54px 0 30px}
-.admin-kicker{display:block;color:var(--wine);font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;margin-bottom:14px}
-h1{font-family:var(--serif);font-size:clamp(42px,6vw,68px);font-weight:400;letter-spacing:-.055em;line-height:1}
-h1 em{color:var(--wine);font-weight:400}
-.sub{color:var(--muted);font-size:13px;margin:14px 0 0}
-.sub a{color:var(--wine)}
-.note{background:var(--paper-deep);border:1px solid var(--line);border-left:3px solid var(--wine);padding:17px 19px;font-size:12px;line-height:1.7;color:var(--muted);margin-bottom:28px}
-.note b{color:var(--ink)}
-.cards{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:26px}
-.card{background:transparent;border-right:1px solid var(--line);padding:20px 22px}
-.card:last-child{border-right:0}
-.card b{font-family:var(--serif);font-size:34px;font-weight:400;display:block;color:var(--wine);line-height:1.1}
-.card small{color:var(--muted);font-size:9px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;display:block;margin-top:8px}
-.bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
-button{background:var(--wine);color:var(--paper-light);border:1px solid var(--wine);font-weight:700;font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding:11px 15px;cursor:pointer}
-button:hover{background:var(--ink);border-color:var(--ink)}
-button.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
-button.ghost:hover{background:var(--ink);color:var(--paper-light);border-color:var(--ink)}
-a{color:var(--wine)}
-#tblWrap{overflow-x:auto;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-table{width:100%;border-collapse:collapse;background:transparent;font-size:12px;min-width:760px}
-th,td{padding:14px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
-th{background:var(--paper-deep);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700}
-tbody tr:last-child td{border-bottom:0}
-td select{background:var(--paper-light);color:var(--ink);border:1px solid var(--line);padding:7px 8px;font-size:11px;max-width:150px}
-.empty{padding:50px 20px;text-align:center;color:var(--muted);font-size:13px;line-height:1.8}
-.meta{color:var(--muted);font-size:10px;line-height:1.6}
-:focus-visible{outline:2px solid var(--wine);outline-offset:3px}
-*,*::before,*::after{animation:none!important;transition:none!important}
-@media(max-width:720px){
-  .wrap{padding:0 18px 40px}
-  .admin-top{padding:18px 0}
-  .admin-brand{font-size:22px}
-  .back-link{font-size:9px}
-  .admin-heading{padding:38px 0 24px}
-  h1{font-size:43px}
-  .cards{grid-template-columns:1fr 1fr}
-  .card{padding:16px}
-  .card:nth-child(2){border-right:0}
-  .card:nth-child(-n+2){border-bottom:1px solid var(--line)}
-  .card b{font-size:28px}
-  th,td{padding:11px 8px}
-  table{font-size:11px}
-}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:"Helvetica Neue",Inter,system-ui,sans-serif;background:#0a0a0b;color:#f5f5f0;padding:28px 18px 60px}
+  .wrap{max-width:1080px;margin:0 auto}
+  h1{font-size:28px;font-weight:900;letter-spacing:-.02em}
+  h1 span{color:#d6ff3f;font-family:Georgia,serif;font-style:italic;font-weight:400}
+  .sub{color:#9a9aa3;font-size:14px;margin:6px 0 20px}
+  .note{background:#161619;border:1px solid rgba(255,255,255,.1);border-left:4px solid #d6ff3f;border-radius:12px;padding:12px 16px;font-size:13px;color:#cfcfc8;margin-bottom:20px}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:22px}
+  .card{background:#161619;border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:16px}
+  .card b{font-size:26px;display:block;color:#d6ff3f}
+  .card small{color:#9a9aa3;font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+  .bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+  button{background:#d6ff3f;color:#000;border:none;font-weight:800;font-size:13px;padding:10px 16px;border-radius:999px;cursor:pointer}
+  button.ghost{background:#1d1d21;color:#fff;border:1px solid rgba(255,255,255,.15)}
+  a{color:#d6ff3f}
+  table{width:100%;border-collapse:collapse;background:#121214;border:1px solid rgba(255,255,255,.1);border-radius:16px;overflow:hidden;font-size:13.5px}
+  th,td{padding:11px 12px;text-align:left;border-bottom:1px solid rgba(255,255,255,.07);vertical-align:top}
+  th{background:#1a1a1e;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#9a9aa3}
+  td select{background:#1d1d21;color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:8px;padding:6px 8px;font-size:12.5px}
+  #tblWrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  table{min-width:620px}
+  .empty{padding:34px;text-align:center;color:#9a9aa3}
+  .meta{color:#9a9aa3;font-size:12px}
+  @media(max-width:720px){table{font-size:12px}th,td{padding:8px 7px}}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="admin-top"><a class="admin-brand" href="index.html">WINE <span>&amp;</span> DINE<sup>®</sup></a><a class="back-link" href="index.html">Back to storefront ↗</a></div>
-  <div class="admin-heading"><span class="admin-kicker">Order management / Local workspace</span><h1>Orders <em>at a glance.</em></h1><p class="sub">Dashboard · orders saved in this browser</p></div>
+  <h1>Wine&amp;Dine® <span>admin</span></h1>
+  <p class="sub">Orders dashboard · <a href="index.html">← Back to website</a></p>
   <div class="note"><b>Local mode:</b> orders placed in this browser are stored here (localStorage); status changes apply to this browser only. Once Supabase is connected in <b>index.html → WD_CONFIG</b>, customer orders sync to the cloud — this page is a per-device demo dashboard and does not read cloud orders. For cloud orders you need an authenticated admin (or a serverless function), because the anon key should not be given read access to customer data. See DEPLOY.md.</div>
   <div class="cards">
     <div class="card"><b id="stTotal">0</b><small>Total orders</small></div>
@@ -73,13 +43,12 @@ td select{background:var(--paper-light);color:var(--ink);border:1px solid var(--
     <div class="card"><b id="stRevenue">Rs. 0</b><small>Cart revenue</small></div>
   </div>
   <div class="bar">
-    <button id="btnCsv" type="button">Export CSV</button>
-    <button class="ghost" id="btnReset" type="button">Reset demo data</button>
+    <button id="btnCsv">⬇ Export CSV</button>
+    <button class="ghost" id="btnReset">Reset demo data</button>
   </div>
   <div id="tblWrap"></div>
 </div>
 <script>
-
 function orders(){try{return JSON.parse(localStorage.getItem('wd_orders')||'[]')}catch(e){return[]}}
 function money(n){return 'Rs. '+Number(n||0).toLocaleString('en-PK')}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
@@ -127,7 +96,6 @@ document.getElementById('btnCsv').onclick=function(){
 };
 document.getElementById('btnReset').onclick=function(){if(confirm('Remove all locally saved orders?')){localStorage.removeItem('wd_orders');localStorage.removeItem('wd_cart');render()}};
 render();
-
 </script>
 </body>
 </html>
