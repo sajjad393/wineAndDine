@@ -19,6 +19,10 @@ Release status: The user approved commit, push, and deployment of the premium ed
 redesign on 2026-12-31. Photography remains an illustrative fit reference; independent
 identity, representation, and individual model-consent verification is not documented.
 
+Fixed-brand correction: the customizer now uses fixed WINE & DINE branding and has no
+editable text/artwork overlay. The user approved commit, push, and deployment of this
+correction on 2026-12-31.
+
 Remaining owner checklist items:
 1) Real business email (replaces placeholder hello@winedine.pk in footer)
 2) Custom domain (winedine.pk), if desired

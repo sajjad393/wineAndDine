@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Wine&amp;Dine® — Custom Hoodies, Made by You</title>
-<meta name="description" content="Wine&amp;Dine — custom printed hoodies in Islamabad. Create your design, choose your fit, and order with Cash on Delivery across Pakistan.">
+<meta name="description" content="Wine&amp;Dine — custom printed hoodies in Islamabad. Choose your fit and print method, with a fixed Wine&amp;Dine brand mark and Cash on Delivery across Pakistan.">
 <meta property="og:title" content="Wine&amp;Dine® — Custom Hoodies, Made by You">
 <meta property="og:description" content="A considered custom hoodie studio. Upload your idea, choose your fit, and approve your mockup before printing.">
 <meta property="og:type" content="website">
@@ -118,6 +118,8 @@ nav.scrolled{border-bottom-color:var(--line)}
 .photo-print-layer[data-place="chest"]{--px:63%;--py:42%;--fs:15px}
 .photo-print-layer[data-place="back"]{--px:50%;--py:45%;--fs:25px}
 .photo-print-layer .ptext{position:absolute;left:var(--px);top:var(--py);transform:translate(-50%,-50%);font-size:var(--fs);font-family:var(--serif);font-weight:700;line-height:1.05;text-align:center;color:var(--paper);background:transparent;padding:0;text-shadow:0 2px 12px rgba(0,0,0,.7);white-space:nowrap;max-width:90%;overflow:hidden;text-overflow:ellipsis}
+.hoodie-brand{letter-spacing:.06em}
+.fixed-brand-note .colour-note{margin-top:0}
 .photo-print-layer .pimg{position:absolute;left:var(--px);top:var(--py);transform:translate(-50%,-50%);width:42%;max-height:28%;object-fit:contain;filter:drop-shadow(0 3px 8px rgba(0,0,0,.5))}
 .stage-note{color:#b9b1a4;font-size:10px;line-height:1.5;margin-top:16px;letter-spacing:.04em;text-transform:uppercase}
 .panel{background:var(--paper-light);border:1px solid var(--line);padding:28px;display:grid;grid-template-columns:1fr 1fr;gap:0 22px;min-width:0}
@@ -428,7 +430,7 @@ footer .logo span{color:#c8a58f}
     <div class="hero-copy">
       <div class="eyebrow"><span class="eyebrow-line"></span> Independent custom label · Islamabad</div>
       <h1>Wear your<br><em>words.</em></h1>
-      <p class="hero-intro">Custom hoodies composed around your idea. Upload a logo, photo, or slogan; choose your fit; and approve the final mockup before we print.</p>
+      <p class="hero-intro">Choose your fit, colour, placement, and print method. The Wine&amp;Dine brand mark is fixed, and you approve the final mockup before we print.</p>
       <div class="hero-cta">
         <a class="btn" href="#design">Create your hoodie <span>↗</span></a>
         <a class="text-link" href="#collection">Explore the collection <span>→</span></a>
@@ -479,7 +481,7 @@ footer .logo span{color:#c8a58f}
   <div class="section-head">
     <div class="section-number">02</div>
     <div><span class="kicker">The design studio</span><h2>Make it <em>yours.</em></h2></div>
-    <p>Choose a fit, add your words or artwork, and see the composition take shape. Nothing prints without your mockup approval.</p>
+    <p>Choose a fit, colour, placement, and print method. The Wine&amp;Dine brand mark is fixed; nothing prints without your mockup approval.</p>
   </div>
   <div class="studio">
     <div class="stage">
@@ -488,11 +490,10 @@ footer .logo span{color:#c8a58f}
         <img id="studioPhoto" src="images/model-black.jpg" alt="Adult model wearing a black hoodie" width="563" height="750">
         <div id="kidsPreview" class="kids-preview" hidden aria-label="Kids hoodie fit illustration"></div>
         <div class="photo-print-layer" id="photoPrintLayer" data-place="center">
-          <img class="pimg" id="studioArtwork" alt="Uploaded design preview" style="display:none">
-          <span class="ptext" id="studioText">YOUR TEXT</span>
+          <span class="ptext hoodie-brand" id="studioText">WINE &amp; DINE</span>
         </div>
       </div>
-      <div class="stage-note" id="stageNote">Photo preview · final mockup approval before printing</div>
+      <div class="stage-note" id="stageNote">Fixed WINE &amp; DINE brand · final mockup approval before printing</div>
     </div>
     <div class="panel">
       <div class="panel-heading"><span>Compose your piece</span><small>Preview updates as you make choices.</small></div>
@@ -517,39 +518,12 @@ footer .logo span{color:#c8a58f}
         </div>
         <p class="colour-note" id="colourNote">Photo previews show available style/colour matches only. Other combinations are confirmed in your final mockup.</p>
       </div>
-      <div class="ctrl"><label for="textInput">Your Text</label>
-        <input type="text" id="textInput" maxlength="24" value="YOUR TEXT" placeholder="Name, brand or slogan…">
-      </div>
+      <div class="ctrl full fixed-brand-note"><label>Fixed Hoodie Branding</label><p class="colour-note">WINE &amp; DINE is a fixed brand mark. Customer text and artwork are not editable in this preview.</p></div>
       <div class="ctrl"><label>Print Placement</label>
         <div class="pills" id="placePills">
           <button type="button" class="pill active" data-place="center">Center Front</button>
           <button type="button" class="pill" data-place="chest">Left Chest</button>
           <button type="button" class="pill" data-place="back">Big Back Print</button>
-        </div>
-      </div>
-      <div class="ctrl full">
-        <label>Upload Artwork <span class="val">Logo / Photo</span></label>
-        <label class="upl" for="fileInput">
-          <span class="ic">↑</span>
-          <span><b id="uplTitle">Add your design</b><small id="uplSub">PNG or JPG — preview your artwork on the fit reference</small></span>
-        </label>
-        <input type="file" id="fileInput" accept="image/*" hidden>
-      </div>
-      <div class="ctrl"><label>Text Colour</label>
-        <div class="pills" id="textColors">
-          <button type="button" class="pill active" data-tc="#f4f0e7">Ivory</button>
-          <button type="button" class="pill" data-tc="#ffffff">White</button>
-          <button type="button" class="pill" data-tc="#1d1c19">Ink</button>
-          <button type="button" class="pill" data-tc="#741f35">Wine</button>
-          <button type="button" class="pill" data-tc="#c49a6c">Tan</button>
-        </div>
-      </div>
-      <div class="ctrl"><label>Font Style</label>
-        <div class="pills" id="fontPills">
-          <button type="button" class="pill active" data-font="Georgia,serif" data-weight="700">Editorial</button>
-          <button type="button" class="pill" data-font="Arial,sans-serif" data-weight="700">Modern Sans</button>
-          <button type="button" class="pill" data-font="'Courier New',monospace" data-weight="700">Typewriter</button>
-          <button type="button" class="pill" data-font="Arial,sans-serif" data-weight="400">Minimal</button>
         </div>
       </div>
       <div class="ctrl full"><label>Print Method</label>
@@ -631,7 +605,7 @@ footer .logo span{color:#c8a58f}
     <p>A simple, considered path from your first idea to a finished piece — with your approval at every important step.</p>
   </div>
   <div class="steps">
-    <article class="step"><span class="num">01</span><h3>Design online</h3><p>Choose a hoodie and add your text or artwork in the studio. Need a starting point? Our team can help with your idea.</p></article>
+    <article class="step"><span class="num">01</span><h3>Design online</h3><p>Choose a hoodie, colour, placement, and print method in the studio. The Wine&amp;Dine brand mark is fixed.</p></article>
     <article class="step"><span class="num">02</span><h3>Approve the mockup</h3><p>We prepare your DTF, screen print, or embroidery on premium fleece and share a real photo for approval before dispatch.</p></article>
     <article class="step"><span class="num">03</span><h3>Receive your piece</h3><p>Printing and nationwide delivery are arranged on WhatsApp. Cash on Delivery is available across Pakistan.</p></article>
   </div>
@@ -786,7 +760,7 @@ function calc(){
   $('discNote').style.background=d?'#e8d8cb':'transparent';
   updateNote();
 }
-function updateNote(){const preview=styleName==='Kids'?'2D fit illustration':(photoMatch?'Photo fit reference':'Fit reference · mockup needed');$('stageNote').textContent=`${preview} · ${placeLabel} · ${printLabel} · ${styleName} · ${colorName}`}
+function updateNote(){const preview=styleName==='Kids'?'2D fit illustration':(photoMatch?'Photo fit reference':'Fit reference · mockup needed');$('stageNote').textContent=`Fixed WINE & DINE brand · ${preview} · ${placeLabel} · ${printLabel} · ${styleName} · ${colorName}`}
 function pillGroup(id,fn){document.querySelectorAll('#'+id+' .pill').forEach(b=>b.onclick=()=>{
   document.querySelectorAll('#'+id+' .pill').forEach(x=>x.classList.remove('active'));b.classList.add('active');fn(b)})}
 
@@ -817,7 +791,7 @@ pillGroup('stylePills',b=>{
   const illustration=b.dataset.illustration==='true';
   $('studioPhoto').hidden=illustration;
   $('kidsPreview').hidden=!illustration;
-  $('photoPrintLayer').hidden=illustration;
+  $('photoPrintLayer').hidden=false;
   if(!illustration&&b.dataset.img)setPhoto(b.dataset.img,b.dataset.alt);
   if(b.dataset.color)syncColour(b.dataset.color);
   calc();
@@ -831,12 +805,7 @@ document.querySelectorAll('.swatch').forEach(s=>s.onclick=()=>{
   calc();
 });
 /* text */
-$('textInput').addEventListener('input',e=>{
-  const v=(e.target.value.trim()||'YOUR TEXT').toUpperCase();
-  document.querySelectorAll('.ptext').forEach(t=>t.textContent=v);
-});
-pillGroup('textColors',b=>document.querySelectorAll('.ptext').forEach(t=>t.style.color=b.dataset.tc));
-pillGroup('fontPills',b=>document.querySelectorAll('.ptext').forEach(t=>{t.style.fontFamily=b.dataset.font;t.style.fontWeight=b.dataset.weight}));
+/* Fixed branding only: no editable text or artwork overlay. */
 
 /* placement on the photo preview */
 function applyPlace(){
@@ -846,15 +815,6 @@ pillGroup('placePills',b=>{
   place=b.dataset.place;placeLabel=b.textContent.trim();applyPlace();updateNote();
 });
 
-/* upload */
-$('fileInput').addEventListener('change',e=>{
-  const f=e.target.files[0];if(!f)return;
-  const r=new FileReader();
-  r.onload=ev=>{document.querySelectorAll('.pimg').forEach(i=>{i.src=ev.target.result;i.alt=f.name+' artwork preview';i.style.display='block'});
-    document.querySelectorAll('.ptext').forEach(t=>t.style.opacity=.25);
-    $('uplTitle').textContent='✓ '+f.name;$('uplSub').textContent='Looking good! Tap upload to change.';toast('Artwork added to your preview')};
-  r.readAsDataURL(f);
-});
 /* qty */
 $('qtyMinus').onclick=()=>{qty=Math.max(1,qty-1);calc()};
 $('qtyPlus').onclick=()=>{qty=Math.min(999,qty+1);calc()};
@@ -942,7 +902,7 @@ function toggleDrawer(open){
 }
 function addToCart(){
   const per=(base+extra)*(1-discount());
-  cart.push({title:styleName,color:colorName,text:$('textInput').value.toUpperCase()||'YOUR TEXT',place:placeLabel,print:printLabel,size:sizeName,qty:qty,total:per*qty});
+  cart.push({title:styleName,color:colorName,text:'WINE & DINE',place:placeLabel,print:printLabel,size:sizeName,qty:qty,total:per*qty});
   renderCart();toggleDrawer(true);
   toast('Added to cart — '+styleName+' × '+qty);
 }

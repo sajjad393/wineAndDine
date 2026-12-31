@@ -129,8 +129,9 @@ def main():
 
             def t_studio():
                 page.locator("#design").scroll_into_view_if_needed()
-                page.fill("#textInput", "TEST123")
-                expect(page.locator("#studioText").inner_text() == "TEST123", "preview text did not sync")
+                expect(page.locator("#studioText").inner_text() == "WINE & DINE", "fixed Wine&Dine branding missing")
+                expect(page.locator("#textInput").count() == 0, "editable text input should be removed")
+                expect(page.locator("#fileInput").count() == 0, "artwork upload should be removed")
                 page.click('#stylePills .pill[data-style="Zip-Up"]')
                 expect("model-pink.jpg" in page.locator("#studioPhoto").get_attribute("src"), "Zip-Up did not select its photo")
                 expect("2,799" in page.locator("#totalPrice").inner_text(), "Zip-Up price did not update")
@@ -144,17 +145,16 @@ def main():
                 expect(page.locator("#qtyNum").inner_text().strip() == "2", "quantity did not become 2")
                 page.click('#placePills .pill[data-place="chest"]')
                 expect(page.locator("#photoPrintLayer").get_attribute("data-place") == "chest", "placement did not change")
-                page.locator("#fileInput").set_input_files(str(SITE / "images/model-pink.jpg"))
-                page.wait_for_timeout(150)
-                expect((page.locator("#studioArtwork").get_attribute("src") or "").startswith("data:image"), "artwork upload missing")
+                expect(page.locator("#studioText").inner_text() == "WINE & DINE", "fixed branding changed with style")
                 page.click('#stylePills .pill[data-style="Kids"]')
                 expect(page.locator("#kidsPreview").is_visible(), "Kids fit illustration missing")
                 expect(not page.locator("#studioPhoto").is_visible(), "adult photo should be hidden for Kids")
-                expect(not page.locator("#photoPrintLayer").is_visible(), "adult print overlay should be hidden for Kids")
+                expect(page.locator("#photoPrintLayer").is_visible(), "fixed brand should remain visible for Kids")
+                expect(page.locator("#studioText").inner_text() == "WINE & DINE", "Kids fixed branding missing")
                 page.click('#stylePills .pill[data-style="Classic Pullover"]')
                 expect(page.locator("#studioPhoto").is_visible(), "adult photo did not return")
                 expect(page.locator("#kidsPreview").is_hidden(), "Kids illustration did not hide")
-            check("photo studio text/style/colour/qty/placement/upload/Kids", t_studio)
+            check("photo studio fixed-brand/style/colour/qty/placement/Kids", t_studio)
 
             def t_collection():
                 expect(page.locator(".pcard").count() == 4, "collection card count changed")
