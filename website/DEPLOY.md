@@ -7,7 +7,6 @@ This folder (`website/`) contains a static site with no build step. **Release ap
 - Confirmed scope: Kids retains the original 2D fit illustration; decorative CSS animations and transitions are removed.
 - Premium editorial redesign approval: recorded from the user in Arena on 2026-12-31; independent photo representation/consent verification remains undocumented.
 - Photography remains provisional and is documented in `../docs/image-credits.md`.
-- Fixed-brand correction approval: recorded from the user in Arena on 2026-12-31; editable text/artwork controls are removed.
 
 ## Files
 | File | Purpose |
@@ -29,7 +28,6 @@ This folder (`website/`) contains a static site with no build step. **Release ap
 ## Release checklist for this redesign
 - [x] Reviewed the premium editorial storefront, customizer, admin dashboard, and mobile layouts.
 - [x] User approved commit, push, and deployment on 2026-12-31.
-- [x] User approved the fixed-brand-only correction for commit, push, and deployment on 2026-12-31.
 - [x] Kids scope confirmed: retain the original 2D Kids fit illustration; no child photo candidate is used.
 - [x] Motion scope confirmed: remove all decorative CSS animations and transitions for the static presentation.
 - [ ] Replace the placeholder email `hello@winedine.pk` (footer + `WD_CONFIG.email` in `index.html`) with the real inbox.
