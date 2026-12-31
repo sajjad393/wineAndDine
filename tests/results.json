@@ -1,0 +1,67 @@
+{
+  "base": "http://127.0.0.1:8011",
+  "passed": 12,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "home/brand/links/images",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "hero 3D canvas present",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "3D viewer interactions",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "2D studio text + qty sync",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "add-to-cart + persistence",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "checkout -> order saved + WhatsApp",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "size chart modal",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "P2 polish (contrast/icons/zipper)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "order enquiry form -> order saved",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "admin dashboard + status + CSV",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "no JS page errors",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile layout + 3D stage renders",
+      "pass": true,
+      "detail": ""
+    }
+  ]
+}

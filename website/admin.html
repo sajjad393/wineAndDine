@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wine&Dine® — Admin (Orders)</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:"Helvetica Neue",Inter,system-ui,sans-serif;background:#0a0a0b;color:#f5f5f0;padding:28px 18px 60px}
+  .wrap{max-width:1080px;margin:0 auto}
+  h1{font-size:28px;font-weight:900;letter-spacing:-.02em}
+  h1 span{color:#d6ff3f;font-family:Georgia,serif;font-style:italic;font-weight:400}
+  .sub{color:#9a9aa3;font-size:14px;margin:6px 0 20px}
+  .note{background:#161619;border:1px solid rgba(255,255,255,.1);border-left:4px solid #d6ff3f;border-radius:12px;padding:12px 16px;font-size:13px;color:#cfcfc8;margin-bottom:20px}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:22px}
+  .card{background:#161619;border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:16px}
+  .card b{font-size:26px;display:block;color:#d6ff3f}
+  .card small{color:#9a9aa3;font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+  .bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+  button{background:#d6ff3f;color:#000;border:none;font-weight:800;font-size:13px;padding:10px 16px;border-radius:999px;cursor:pointer}
+  button.ghost{background:#1d1d21;color:#fff;border:1px solid rgba(255,255,255,.15)}
+  a{color:#d6ff3f}
+  table{width:100%;border-collapse:collapse;background:#121214;border:1px solid rgba(255,255,255,.1);border-radius:16px;overflow:hidden;font-size:13.5px}
+  th,td{padding:11px 12px;text-align:left;border-bottom:1px solid rgba(255,255,255,.07);vertical-align:top}
+  th{background:#1a1a1e;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#9a9aa3}
+  td select{background:#1d1d21;color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:8px;padding:6px 8px;font-size:12.5px}
+  .empty{padding:34px;text-align:center;color:#9a9aa3}
+  .meta{color:#9a9aa3;font-size:12px}
+  @media(max-width:720px){table{font-size:12px}th,td{padding:8px 7px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Wine&amp;Dine® <span>admin</span></h1>
+  <p class="sub">Orders dashboard · <a href="index.html">← Back to website</a></p>
+  <div class="note">Local mode: orders placed in this browser are stored here (localStorage). To run the shop for real customers, connect Supabase in <b>index.html → WD_CONFIG</b> (see DEPLOY.md) — orders will then sync to the cloud automatically. Status changes here update the saved order instantly.</div>
+  <div class="cards">
+    <div class="card"><b id="stTotal">0</b><small>Total orders</small></div>
+    <div class="card"><b id="stReceived">0</b><small>Received</small></div>
+    <div class="card"><b id="stActive">0</b><small>In process / shipped</small></div>
+    <div class="card"><b id="stRevenue">Rs. 0</b><small>Cart revenue</small></div>
+  </div>
+  <div class="bar">
+    <button id="btnCsv">⬇ Export CSV</button>
+    <button class="ghost" id="btnReset">Reset demo data</button>
+  </div>
+  <div id="tblWrap"></div>
+</div>
+<script>
+function orders(){try{return JSON.parse(localStorage.getItem('wd_orders')||'[]')}catch(e){return[]}}
+function money(n){return 'Rs. '+Number(n||0).toLocaleString('en-PK')}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+const STATUSES=['Received','Design Approved','Printing','Shipped','Delivered','Cancelled'];
+function summary(o){
+  if(o.source==='cart'&&o.items) return o.items.map(it=>esc(it.title)+' ('+esc(it.color)+') "'+esc(it.text)+'" '+esc(it.place)+' · '+esc(it.print)+' · Size '+esc(it.size)+' × '+esc(it.qty)).join('<br>');
+  if(o.source==='enquiry') return esc(o.style||'')+' · '+esc(o.qty||'')+'<br><span class="meta">'+esc(o.design||'')+'</span>';
+  return '';
+}
+function customer(o){
+  if(o.customer) return esc(o.customer.name)+'<br><span class="meta">'+esc(o.customer.phone||'')+'</span>';
+  return '<span class="meta">Cart checkout<br>(details in WhatsApp msg)</span>';
+}
+function render(){
+  const all=orders().slice().reverse();
+  const rec=all.filter(o=>o.status==='Received').length;
+  const active=all.filter(o=>['Design Approved','Printing','Shipped'].includes(o.status)).length;
+  const rev=all.reduce((s,o)=>s+(Number(o.total)||0),0);
+  stTotal.textContent=all.length; stReceived.textContent=rec; stActive.textContent=active; stRevenue.textContent=money(rev);
+  if(!all.length){tblWrap.innerHTML='<div class="empty">No orders yet in this browser.<br>Place a test order from the <a href="index.html#design">Design Studio</a>, then return here.</div>';return}
+  let h='<table><thead><tr><th>Order</th><th>Customer</th><th>Items / Design</th><th>Total</th><th>Status</th></tr></thead><tbody>';
+  all.forEach(o=>{
+    const opts=STATUSES.map(s=>'<option'+(s===o.status?' selected':'')+'>'+s+'</option>').join('');
+    h+='<tr><td><b>'+esc(o.id)+'</b><br><span class="meta">'+esc((o.createdAt||'').replace('T',' ').slice(0,16))+'</span><br><span class="meta">'+esc(o.source||'')+'</span></td>'
+      +'<td>'+customer(o)+'</td>'
+      +'<td>'+summary(o)+'</td>'
+      +'<td>'+(o.total?money(o.total):'<span class="meta">—</span>')+'<br><span class="meta">'+esc(o.payment||'')+'</span></td>'
+      +'<td><select data-id="'+esc(o.id)+'" onchange="setStatus(this)">'+opts+'</select></td></tr>';
+  });
+  tblWrap.innerHTML=h+'</tbody></table>';
+}
+function setStatus(sel){
+  const all=orders(); const o=all.find(x=>x.id===sel.dataset.id);
+  if(o){o.status=sel.value;try{localStorage.setItem('wd_orders',JSON.stringify(all))}catch(e){}render()}
+}
+document.getElementById('btnCsv').onclick=function(){
+  const all=orders();
+  const rows=[['Order ID','Date','Source','Customer','Phone','Items/Design','Total (Rs)','Status','Payment']];
+  all.forEach(o=>{
+    const items=o.source==='cart'&&o.items?o.items.map(it=>`${it.title} (${it.color}) "${it.text}" ${it.place} ${it.print} Size ${it.size} x${it.qty}`).join(' | '):((o.style||'')+' '+((o.qty||''))+' '+(o.design||''));
+    rows.push([o.id,o.createdAt||'',o.source||'',o.customer?o.customer.name:'',o.customer?o.customer.phone:'',items,o.total||'',o.status||'',o.payment||'']);
+  });
+  const csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='winedine-orders.csv';a.click();
+};
+document.getElementById('btnReset').onclick=function(){if(confirm('Remove all locally saved orders?')){localStorage.removeItem('wd_orders');localStorage.removeItem('wd_cart');render()}};
+render();
+</script>
+</body>
+</html>
