@@ -273,6 +273,8 @@ function init(){
   });
   ['pointerup','pointercancel'].forEach(ev=>wrap.addEventListener(ev, ()=>dragging=false));
   wrap.addEventListener('wheel', e=>{
+    /* plain wheel = normal page scroll (never trap the user); Ctrl/Cmd+wheel = zoom the hoodie */
+    if(!e.ctrlKey && !e.metaKey) return;
     e.preventDefault();
     zoomed = true; camDist = THREE.MathUtils.clamp(camDist + e.deltaY*0.01, 5.2, 20);
   }, { passive:false });
@@ -289,6 +291,9 @@ function init(){
 
   const rotBtn = document.getElementById('rotToggle');
   rotBtn.onclick = ()=>{ autoSpin = !autoSpin; rotBtn.classList.toggle('on', autoSpin); };
+  const zIn = document.getElementById('zoomIn'), zOut = document.getElementById('zoomOut');
+  if(zIn) zIn.onclick = ()=>{ zoomed = true; camDist = THREE.MathUtils.clamp(camDist - 0.9, 5.2, 20); };
+  if(zOut) zOut.onclick = ()=>{ zoomed = true; camDist = THREE.MathUtils.clamp(camDist + 0.9, 5.2, 20); };
   document.getElementById('resetView').onclick = ()=>{
     targetY = nearestAngle(-0.38); targetX = 0.04; zoomed = false; camDist = baseDist;
   };

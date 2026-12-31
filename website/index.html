@@ -9,6 +9,7 @@
 <meta property="og:description" content="Wear your words. Upload your design — we print it premium and deliver anywhere in Pakistan in 2–4 days.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#0a0a0b">
+<script>document.documentElement.classList.add('js')</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0b'/%3E%3Ctext x='32' y='43' font-size='26' font-family='Arial' font-weight='900' fill='%23d6ff3f' text-anchor='middle'%3EW%26D%3C/text%3E%3C/svg%3E">
 <style>
 /* ============ RESET & TOKENS ============ */
@@ -21,7 +22,7 @@
   --r:20px;
   --ease:cubic-bezier(.22,1,.36,1);
 }
-html{scroll-behavior:smooth;overflow-x:hidden}
+html{scroll-behavior:smooth;overflow-x:hidden;scroll-padding-top:84px}
 body{font-family:"Helvetica Neue",Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:var(--ink);color:#f5f5f0;line-height:1.55;overflow-x:hidden}
 ::selection{background:var(--lime);color:#000}
 a{color:inherit;text-decoration:none}
@@ -33,8 +34,9 @@ h1,h2,h3{font-weight:900;letter-spacing:-.03em;line-height:1.02;text-transform:u
 body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:2000;opacity:.05;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E")}
 /* ============ PRELOADER ============ */
-#loader{position:fixed;inset:0;z-index:3000;background:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .6s var(--ease),visibility .6s}
+#loader{position:fixed;inset:0;z-index:3000;background:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .6s var(--ease),visibility .6s;animation:loaderHide .6s ease 2.6s forwards}
 #loader.done{opacity:0;visibility:hidden}
+@keyframes loaderHide{to{opacity:0;visibility:hidden}}
 #loader .l-logo{font-weight:900;font-size:clamp(30px,6vw,54px);letter-spacing:-.02em}
 #loader .l-logo span{color:var(--lime)}
 #loader .bar{width:210px;height:3px;background:#26262a;border-radius:99px;overflow:hidden}
@@ -131,12 +133,12 @@ section{padding:110px 0;position:relative}
 .process .kicker{color:#5c7a00}
 .sec-head p{color:var(--mut);margin-top:14px;font-size:16px}
 .oncream p{color:var(--mut-d)}
-.reveal{opacity:0;transform:translateY(36px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
-.reveal.in{opacity:1;transform:none}
+html.js .reveal{opacity:0;transform:translateY(36px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+html.js .reveal.in{opacity:1;transform:none}
 .d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
 /* ============ 3D STUDIO ============ */
 #view3d{background:radial-gradient(800px 480px at 50% 0%,rgba(214,255,63,.08),transparent 65%),#0a0a0b}
-.stage3d-wrap{position:relative;height:min(700px,80vh);min-height:500px;border-radius:30px;overflow:hidden;border:1px solid var(--line);background:radial-gradient(circle at 50% 38%,#222228,#101012 76%);cursor:grab;touch-action:none;box-shadow:0 40px 90px rgba(0,0,0,.5)}
+.stage3d-wrap{position:relative;height:min(700px,80vh);min-height:500px;border-radius:30px;overflow:hidden;border:1px solid var(--line);background:radial-gradient(circle at 50% 38%,#222228,#101012 76%);cursor:grab;touch-action:pan-y;box-shadow:0 40px 90px rgba(0,0,0,.5)}
 .stage3d-wrap:active{cursor:grabbing}
 .stage3d-wrap canvas{display:block;width:100%;height:100%}
 .hud{position:absolute;top:18px;left:18px;right:18px;display:flex;justify-content:space-between;gap:12px;pointer-events:none;z-index:5}
@@ -145,6 +147,9 @@ section{padding:110px 0;position:relative}
 .hud-btn{background:rgba(14,14,16,.78);backdrop-filter:blur(8px);border:1px solid var(--line);color:#fff;font-weight:700;font-size:13px;padding:10px 17px;border-radius:999px;cursor:pointer;transition:.25s}
 .hud-btn:hover{border-color:var(--lime);color:var(--lime)}
 .hud-btn.on{background:var(--lime);color:#000;border-color:var(--lime)}
+.zoom3d{position:absolute;right:12px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:8px;z-index:6}
+.zoom3d .hud-btn{width:40px;height:40px;padding:0;border-radius:50%;font-size:20px;line-height:1}
+@media(max-width:680px){.zoom3d{right:8px}.zoom3d .hud-btn{width:40px;height:40px;font-size:19px}}
 .drag-hint{position:absolute;top:18px;left:50%;transform:translateX(-50%);background:rgba(14,14,16,.7);backdrop-filter:blur(8px);border:1px solid var(--line);color:#cfcfc8;font-size:12px;font-weight:700;letter-spacing:.06em;padding:9px 18px;border-radius:999px;z-index:5;pointer-events:none;white-space:nowrap}
 @media(max-width:680px){.drag-hint{display:none}}
 .bar3d{position:absolute;left:50%;transform:translateX(-50%);bottom:18px;z-index:6;background:rgba(13,13,15,.82);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:22px;padding:16px 20px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;justify-content:center;max-width:calc(100% - 28px)}
@@ -372,7 +377,17 @@ footer{border-top:1px solid var(--line);padding:60px 0 0;overflow:hidden}
 /* toast */
 #toast{position:fixed;bottom:26px;left:50%;transform:translate(-50%,90px);background:var(--lime);color:#000;font-weight:800;font-size:14px;padding:15px 26px;border-radius:999px;z-index:1500;transition:.45s var(--ease);box-shadow:0 20px 44px rgba(0,0,0,.45);max-width:92vw;text-align:center}
 #toast.show{transform:translate(-50%,0)}
+/* ============ FOCUS & MOTION ============ */
+:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+.oncream :focus-visible,.size-box :focus-visible{outline-color:#31470a}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+  html{scroll-behavior:auto}
+  .marquee div{animation:none}
+  #curDot,#curRing{display:none!important}
+}
 </style>
+<noscript><style>#loader{display:none!important}.reveal{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body>
 
@@ -387,8 +402,8 @@ footer{border-top:1px solid var(--line);padding:60px 0 0;overflow:hidden}
     <a href="#view3d">3D View</a><a href="#design">Studio</a><a href="#collection">Collection</a><a href="#models">On Model</a><a href="#process">Process</a><a href="#printing">Printing</a><a href="#faq">FAQ</a>
   </div>
   <div class="nav-right">
-    <button class="cart-btn" onclick="toggleDrawer(true)">🛒 Cart<span id="cartCount">0</span></button>
-    <button class="burger" onclick="document.getElementById('design').scrollIntoView({behavior:'smooth'})">☰</button>
+    <button class="cart-btn" aria-label="Open cart" onclick="toggleDrawer(true)">🛒 Cart<span id="cartCount">0</span></button>
+    <button class="burger" aria-label="Open the design studio" onclick="document.getElementById('design').scrollIntoView({behavior:'smooth'})">☰</button>
   </div>
 </div></nav>
 
@@ -447,7 +462,7 @@ footer{border-top:1px solid var(--line);padding:60px 0 0;overflow:hidden}
   <div class="sec-head reveal">
     <span class="kicker">✦ Real-Time 3D</span>
     <h2>Spin it. <span class="serif">Zoom it.</span><br>Love it in 3D.</h2>
-    <p>Drag to rotate a full 360°, scroll to zoom. Change the colour, type your words, upload your logo — it's printed on the hoodie in true 3D, front or back.</p>
+    <p>Drag to rotate a full 360°, pinch or Ctrl/Cmd+scroll to zoom. Change the colour, type your words, upload your logo — it's printed on the hoodie in true 3D, front or back.</p>
   </div>
   <div class="stage3d-wrap reveal" id="stage3d">
     <div class="hud">
@@ -458,11 +473,15 @@ footer{border-top:1px solid var(--line);padding:60px 0 0;overflow:hidden}
         <button class="hud-btn" id="resetView">Reset View</button>
       </div>
     </div>
-    <div class="drag-hint">✋ Drag to rotate &nbsp;·&nbsp; Scroll / pinch to zoom</div>
+    <div class="zoom3d">
+      <button class="hud-btn" id="zoomIn" aria-label="Zoom in">＋</button>
+      <button class="hud-btn" id="zoomOut" aria-label="Zoom out">−</button>
+    </div>
+    <div class="drag-hint">✋ Drag to rotate &nbsp;·&nbsp; Pinch / Ctrl&nbsp;+&nbsp;scroll to zoom</div>
     <div id="d3dLoader"><div class="spin3d"></div><p>Building your hoodie in 3D…</p></div>
     <div id="d3dFallback">
       <svg viewBox="0 0 500 500"><path d="M172 88 C172 38 328 38 328 88 L346 138 L154 138 Z" fill="#000" opacity=".3"/><path d="M160 122 L88 162 L52 322 L112 338 L136 262 L136 432 L364 432 L364 262 L388 338 L448 322 L412 162 L340 122 C322 158 178 158 160 122 Z" fill="#232326" stroke="rgba(255,255,255,.25)" stroke-width="3"/><ellipse cx="250" cy="122" rx="58" ry="34" fill="rgba(0,0,0,.5)"/><text x="250" y="278" text-anchor="middle" font-size="30" font-weight="900" fill="#d6ff3f" font-family="Arial Black,Arial">3D</text></svg>
-      <p><b style="color:#fff">3D needs the live preview.</b><br>Your browser couldn't load the 3D engine here. Open this page through the Live Preview link (not the file preview), on a recent Chrome/Safari/Edge.</p>
+      <p><b style="color:#fff">3D preview isn't available in this browser.</b><br>Your browser or device couldn't load the 3D engine. You can still design your hoodie in the studio below — <a href="#design" style="color:var(--lime);text-decoration:underline">go to the Design Studio</a>.</p>
     </div>
     <div class="bar3d">
       <div class="grp"><span>Colour</span>
@@ -475,7 +494,7 @@ footer{border-top:1px solid var(--line);padding:60px 0 0;overflow:hidden}
         <div class="sw3" data-color="#a86a92" data-name="Dusty Pink" style="background:#a86a92"></div>
         <div class="sw3" data-color="#ffffff" data-name="White" style="background:#ffffff"></div>
       </div>
-      <div class="grp"><span>Text</span><input type="text" id="text3d" maxlength="24" value="YOUR TEXT" placeholder="Type here…"></div>
+      <div class="grp"><span>Text</span><input type="text" id="text3d" maxlength="24" value="YOUR TEXT" placeholder="Type here…" aria-label="Hoodie text"></div>
       <div class="grp"><span>Print</span>
         <button class="pill3d active" data-place="center">Center</button>
         <button class="pill3d" data-place="chest">Chest</button>
@@ -560,7 +579,7 @@ footer{border-top:1px solid var(--line);padding:60px 0 0;overflow:hidden}
           <div class="swatch" data-color="#ffffff" data-name="White" style="background:#ffffff"></div>
         </div>
       </div>
-      <div class="ctrl"><label>Your Text</label>
+      <div class="ctrl"><label for="textInput">Your Text</label>
         <input type="text" id="textInput" maxlength="24" value="YOUR TEXT" placeholder="Name, brand or slogan…">
       </div>
       <div class="ctrl"><label>Print Placement</label>
@@ -617,9 +636,9 @@ footer{border-top:1px solid var(--line);padding:60px 0 0;overflow:hidden}
       </div>
       <div class="ctrl"><label>Quantity <span class="val" id="discNote">5+ = 10% off · 10+ = 15% · 25+ = 25%</span></label>
         <div class="qty-row">
-          <button class="qty-btn" id="qtyMinus">−</button>
+          <button class="qty-btn" id="qtyMinus" aria-label="Decrease quantity">−</button>
           <span class="qty-num" id="qtyNum">1</span>
-          <button class="qty-btn" id="qtyPlus">+</button>
+          <button class="qty-btn" id="qtyPlus" aria-label="Increase quantity">+</button>
         </div>
       </div>
       <div class="price-card">
@@ -740,14 +759,14 @@ footer{border-top:1px solid var(--line);padding:60px 0 0;overflow:hidden}
       <p>Takes 30 seconds. We reply on WhatsApp with your mockup.</p>
       <form id="orderForm">
         <div class="frow">
-          <div><label class="flabel">Your name</label><input type="text" required id="fName" placeholder="e.g. Ali Hamza"></div>
-          <div><label class="flabel">WhatsApp number</label><input type="text" required id="fPhone" placeholder="03xx xxxxxxx"></div>
+          <div><label class="flabel" for="fName">Your name</label><input type="text" required id="fName" placeholder="e.g. Ali Hamza"></div>
+          <div><label class="flabel" for="fPhone">WhatsApp number</label><input type="text" required id="fPhone" placeholder="03xx xxxxxxx"></div>
         </div>
         <div class="frow">
-          <div><label class="flabel">Hoodie style</label><select id="fStyle"><option>Classic — Rs. 2,499</option><option>Oversized — Rs. 2,999</option><option>Zip-Up — Rs. 2,799</option><option>Kids — Rs. 1,999</option></select></div>
-          <div><label class="flabel">Quantity</label><select id="fQty"><option>1 piece</option><option>2–4 pieces</option><option>5–9 pieces (10% off)</option><option>10–24 pieces (15% off)</option><option>25+ pieces (25% off)</option></select></div>
+          <div><label class="flabel" for="fStyle">Hoodie style</label><select id="fStyle"><option>Classic — Rs. 2,499</option><option>Oversized — Rs. 2,999</option><option>Zip-Up — Rs. 2,799</option><option>Kids — Rs. 1,999</option></select></div>
+          <div><label class="flabel" for="fQty">Quantity</label><select id="fQty"><option>1 piece</option><option>2–4 pieces</option><option>5–9 pieces (10% off)</option><option>10–24 pieces (15% off)</option><option>25+ pieces (25% off)</option></select></div>
         </div>
-        <label class="flabel">Your design idea</label>
+        <label class="flabel" for="fDesign">Your design idea</label>
         <textarea rows="3" id="fDesign" placeholder="Text, logo, photo, colours, size…"></textarea>
         <button class="btn dark" style="width:100%;justify-content:center;margin-top:18px" type="submit">Send Enquiry →</button>
         <div class="success" id="successMsg">✅ Opening WhatsApp… press send there and we'll reply with your free mockup.</div>
@@ -762,7 +781,7 @@ footer{border-top:1px solid var(--line);padding:60px 0 0;overflow:hidden}
     <div><a class="logo" href="#top">WINE<em>&amp;DINE</em><sup>®</sup></a><p>Custom printed hoodies, designed by you and made with love in Islamabad.</p></div>
     <div><h4>Studio</h4><a href="#design">Design Studio</a><a href="#collection">Collection</a><a href="#printing">Print Lab</a></div>
     <div><h4>Help</h4><a href="#faq">FAQ</a><a href="#process">Process</a><a href="#order">Order</a></div>
-    <div><h4>Contact</h4><a href="https://wa.me/923149783282?text=Assalam-o-Alaikum!%20I%20want%20to%20order%20a%20custom%20hoodie." target="_blank" rel="noopener">WhatsApp: 0314 9783282</a><a href="#order">hello@winedine.pk</a><a href="#top">Islamabad, Pakistan</a></div>
+    <div><h4>Contact</h4><a href="https://wa.me/923149783282?text=Assalam-o-Alaikum!%20I%20want%20to%20order%20a%20custom%20hoodie." target="_blank" rel="noopener">WhatsApp: 0314 9783282</a><a href="mailto:hello@winedine.pk">hello@winedine.pk</a><a href="#top">Islamabad, Pakistan</a></div>
   </div>
   <div class="foot-giant">WINE&amp;DINE</div>
 </div>
@@ -776,7 +795,7 @@ footer{border-top:1px solid var(--line);padding:60px 0 0;overflow:hidden}
   <div class="size-box">
     <div style="display:flex;justify-content:space-between;align-items:center">
       <h3>📏 Size Chart</h3>
-      <button class="x-btn" style="background:#111" onclick="closeSizeChart()">✕</button>
+      <button class="x-btn" style="background:#111" aria-label="Close size chart" onclick="closeSizeChart()">✕</button>
     </div>
     <p class="sub">Adult unisex sizes (garment measurements, inches). Tap a size to select it in the Studio. Between sizes? Size up — hoodies are meant to be comfy. Oversized style runs one size bigger.</p>
     <div class="srow head"><span>Size</span><span>Chest</span><span>Length</span><span>Fit</span></div>
@@ -790,7 +809,7 @@ footer{border-top:1px solid var(--line);padding:60px 0 0;overflow:hidden}
 <!-- CART DRAWER -->
 <div id="overlay" onclick="toggleDrawer(false)"></div>
 <aside id="drawer">
-  <div class="dr-head"><h3>Your <span>Cart</span></h3><button class="x-btn" onclick="toggleDrawer(false)">✕</button></div>
+  <div class="dr-head"><h3>Your <span>Cart</span></h3><button class="x-btn" aria-label="Close cart" onclick="toggleDrawer(false)">✕</button></div>
   <div class="dr-items" id="drItems"></div>
   <div class="dr-foot">
     <div class="sub"><span>Subtotal</span><span id="drTotal">Rs. 0</span></div>
