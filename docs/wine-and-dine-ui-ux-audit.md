@@ -45,7 +45,21 @@ Accessibility & mobile pass, on `website/index.html` and `website/admin.html`, r
 
 **Measurement note:** the earlier `.chip small` 3.03:1 reading was a sampling artefact — the chip sits on `rgba(20,20,22,.85)`, where `#9a9aa3` measures **7.09:1**. Likewise the `.stage-note` reading of 2.95:1 comes from the audit walking past `.stage`'s gradient background; rendered against the real dark stage it is ≈5.5:1. Neither is a live failure.
 
-**Still open:** P0-5 (redeploy), P1-3 (Supabase read), P1-5, P1-8 (remaining: `.sw3` 28–31 px, `.logo` 36 px, `.cart-btn` 38 px), P1-9 (stats row sits on the fold), P2-2, P2-4…P2-12, all P3.
+**Still open:** P1-3 (Supabase read), P1-5, P1-8 (remaining: `.sw3` 28–31 px, `.logo` 36 px, `.cart-btn` 38 px), P1-9 (stats row sits on the fold), P2-2, P2-4…P2-12, all P3.
+
+### 31 Dec 2026 — Deployed to production ✅
+Branch `arena/eace90fa-wineanddine` pushed to `sajjad393/wineAndDine` and deployed to the existing Vercel project **`wine-and-dine`** (`prj_WnVPi36TDcMS6svFtX9qREBGzJQ0`, root directory `website`, no build step).
+
+| Deployment | Commit | State |
+|---|---|---|
+| `dpl_D91Mvs8FoHtNyFZpXa9G1iEXJfhT` | `afb9a74` (Session 2) | READY · promoted |
+| `dpl_HXTcYoUuWQ4m8wEBSHBFbBQ6aWeV` | `fb1fda4` (counter clamp) | READY · promoted · **current** |
+
+`wine-and-dine-rho.vercel.app` is aliased to the current deployment (Vercel `readySubstate: PROMOTED`).
+
+**Live re-checked after the deploy:** the page now serves the new 3D fallback copy (*"3D preview isn't available in this browser… go to the Design Studio"*) and the new gesture hint (*"Pinch / Ctrl + scroll to zoom"*) — both Session 1 changes that were absent before. The old build's stats band (which rendered implausible values) is replaced by the repo's 5,400+ / 120+ / 2,300+ / 98% counters.
+
+**One extra fix found while verifying the deploy:** the count-up used `Math.min((t-t0)/1600, 1)`. On a clock where the `requestAnimationFrame` timestamp predates `t0`, progress goes negative and the band renders values like **−8,667+ hoodies / −157%** — which is exactly what the live page showed. Clamped to `[0,1]` (`fb1fda4`); the live band now reads `0+` in that environment and counts 0 → 5,400 in a real browser (verified in Chromium).
 
 ---
 
@@ -113,7 +127,7 @@ No `:focus-visible` styling exists anywhere. Measured: nav links get `outline: a
 None of the inputs/selects/textarea have an associated `<label for>` or `aria-label`. The `.flabel` elements are plain labels without `for`, and the studio controls (`#textInput`, `#text3d`, `#fStyle`, `#fQty`, `#fDesign`) are labelled only by placeholder or a sibling text node. Screen readers announce "edit text" with no context. Fails WCAG 3.3.2 / 1.3.1.
 *Fix:* add `for`/`id` pairs (or `aria-label`) to all 9 controls.
 
-**P0-5 · The deployed site is not this repo.** — ⚠️ NOT FIXED (needs a redeploy)
+**P0-5 · The deployed site is not this repo.** — ✅ FIXED (redeployed 31 Dec 2026)
 The live page's animated counters were captured at ~25,180+ hoodies / 560+ cities / 10,726+ reviews / 457% would-order-again, while `index.html` in this repo says 5,400+ / 120+ / 2,300+ / 98%. The live build is a different revision (and its "457% would order again" is not a plausible metric).
 *Fix:* confirm which build is authoritative and redeploy `website/`; make the stats band and hero stats read from one source.
 
