@@ -24,6 +24,8 @@
   th,td{padding:11px 12px;text-align:left;border-bottom:1px solid rgba(255,255,255,.07);vertical-align:top}
   th{background:#1a1a1e;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#9a9aa3}
   td select{background:#1d1d21;color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:8px;padding:6px 8px;font-size:12.5px}
+  #tblWrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  table{min-width:620px}
   .empty{padding:34px;text-align:center;color:#9a9aa3}
   .meta{color:#9a9aa3;font-size:12px}
   @media(max-width:720px){table{font-size:12px}th,td{padding:8px 7px}}
@@ -33,7 +35,7 @@
 <div class="wrap">
   <h1>Wine&amp;Dine® <span>admin</span></h1>
   <p class="sub">Orders dashboard · <a href="index.html">← Back to website</a></p>
-  <div class="note">Local mode: orders placed in this browser are stored here (localStorage). To run the shop for real customers, connect Supabase in <b>index.html → WD_CONFIG</b> (see DEPLOY.md) — orders will then sync to the cloud automatically. Status changes here update the saved order instantly.</div>
+  <div class="note"><b>Local mode:</b> orders placed in this browser are stored here (localStorage); status changes apply to this browser only. Once Supabase is connected in <b>index.html → WD_CONFIG</b>, customer orders sync to the cloud — this page is a per-device demo dashboard and does not read cloud orders. For cloud orders you need an authenticated admin (or a serverless function), because the anon key should not be given read access to customer data. See DEPLOY.md.</div>
   <div class="cards">
     <div class="card"><b id="stTotal">0</b><small>Total orders</small></div>
     <div class="card"><b id="stReceived">0</b><small>Received</small></div>

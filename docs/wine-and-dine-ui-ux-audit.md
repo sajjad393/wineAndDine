@@ -28,6 +28,25 @@ Committed to `website/index.html` and `website/hoodie3d.js` on this branch, then
 
 **Still open:** P0-5 (redeploy), P1-3, P1-5, P1-7, P1-8 (swatches 23 px, burger 22 px), P1-9, all P2/P3.
 
+### 31 Dec 2026 — Session 2 fixes applied ✅
+Accessibility & mobile pass, on `website/index.html` and `website/admin.html`, re-verified in headless Chromium.
+
+| Fix | Change |
+|---|---|
+| Contrast (P1-7) | `.pcard .pr s` `#666` → `#8a8a90` (**3.03 → 6.12:1**); `.step .num` stroke `#c9c2a8` → `#8f8871` (was 1.6:1) |
+| Hero fold (P1-9) | hero padding 158/90 → 118/78; desktop hero 1118 → **1045 px**, CTA now at y 797 (was 858, fold 900); mobile hero 1391 → **1330 px**, CTA y 578 |
+| 3D control bar (P2-1) | new `.bar3d-scroll` wrapper — desktop `display:contents` (bar unchanged 595×178), mobile becomes a **40 px horizontal scroll strip** with a full-width Add button below (was 312×225, 6 rows, 37.5 % of the stage) |
+| Mobile HUD | `.hud .tag3d` hidden and `.hud-btn` 10 px/11.5 px with a 40 px minimum → HUD 320×76 (3 rows) → **320×40 (2 rows)** |
+| Touch targets (P1-8) | burger 22×28 → **40×40**; `.pill` 11 px and `.view-toggle button` 12 px type; small targets at 390 px **71 → 29** |
+| Dialogs (P2-3) | `#sizeModal` and `#drawer` get `role="dialog"` + `aria-modal="true"` + `inert` when closed, a `trapTab` focus trap, Escape-to-close and focus restore to the trigger |
+| Admin mobile (P1-3) | `#tblWrap{overflow-x:auto}` + `table{min-width:620px}` — no more page overflow at 390 px; note rewritten to say cloud orders need an authenticated admin |
+
+**Re-verified after the fixes:** **0** horizontal-overflow widths from 320 → 1920 px; **0** page/console errors; desktop 1440×900 — hero 1045, CTA y 797, stats y 900, stage 1192×700, HUD 1154×39, bar 595×178, `.zoom3d` 40×88; mobile 390×844 — hero 1330, CTA y 578, stage 342×600, HUD 320×40, bar strip 286×40 (`scrollWidth` 993) with the Add button full-width; admin 390 px — `pageOverflow:false`, table 620 px inside a scroll container; both dialogs report `role=dialog`/`aria-modal`, are `inert` while closed, keep **6/6** tabs inside while open, and return focus to the trigger on Escape.
+
+**Measurement note:** the earlier `.chip small` 3.03:1 reading was a sampling artefact — the chip sits on `rgba(20,20,22,.85)`, where `#9a9aa3` measures **7.09:1**. Likewise the `.stage-note` reading of 2.95:1 comes from the audit walking past `.stage`'s gradient background; rendered against the real dark stage it is ≈5.5:1. Neither is a live failure.
+
+**Still open:** P0-5 (redeploy), P1-3 (Supabase read), P1-5, P1-8 (remaining: `.sw3` 28–31 px, `.logo` 36 px, `.cart-btn` 38 px), P1-9 (stats row sits on the fold), P2-2, P2-4…P2-12, all P3.
+
 ---
 
 ---
@@ -110,7 +129,7 @@ The marquee (`mq 20s linear infinite`), hero chips (`floaty`), the spinning badg
 Shown copy: *"3D needs the live preview. Your browser couldn't load the 3D engine here. Open this page through the Live Preview link (not the file preview)…"*. On a production domain this is confusing and exposes the tooling. It also appears whenever WebGL is unavailable, with no graceful alternative (e.g. the 2D studio preview).
 *Fix:* rewrite to *"3D preview isn't available in this browser — you can still design in the studio below,"* with a link to `#design`.
 
-**P1-3 · Admin dashboard is not mobile-friendly and never sees cloud orders.**
+**P1-3 · Admin dashboard is not mobile-friendly and never sees cloud orders.** — ⚠️ PARTIAL (mobile overflow fixed; still localStorage-only)
 At 390 px the orders table is 448 px wide → 76 px of horizontal page overflow (`scrollWidth 466` vs `390`), and there is no scroll container or card layout. Separately, `admin.html` reads only `localStorage` — once Supabase is connected, customer orders will POST to the cloud but the admin will still show nothing. It also has no authentication (acceptable only because it is local-only today).
 *Fix:* wrap the table in `.table-scroll{overflow-x:auto}` or render cards on mobile; have admin read from Supabase when configured; add a basic auth gate if it stays public.
 
@@ -128,17 +147,17 @@ At 390 px the orders table is 448 px wide → 76 px of horizontal page overflow 
 `scroll-padding-top` is `auto` and no `scroll-margin-top` exists. Clicking "Studio" lands the section at viewport y=0, so the top 73 px (including part of the section heading on the `padding-top:0` sections like FAQ/Order) sits underneath the 72 px fixed nav.
 *Fix:* `html{scroll-padding-top:84px}` (or `section{scroll-margin-top:84px}`).
 
-**P1-7 · Two colour-contrast failures.**
+**P1-7 · Two colour-contrast failures.** — ✅ FIXED
 - `.pcard .pr s` (the struck-through original price): **3.14:1** (`#666` on `#161619`) — fails WCAG 1.4.3 for small text.
 - `.step .num` (the oversized 01/02/03): stroke `#c9c2a8` on `#fbf9f3` ≈ **1.6:1** — decorative, but it is the only visual carrier of the step order besides the heading.
 Everything else measured comfortably passes (body 7.1:1, hero paragraph 7.1:1, cream paragraph 4.66:1, process text 5.1:1, FAQ answers 6.5:1, band 18.2:1).
 *Fix:* old price → `#8a8a8a` or add `font-weight:600`; step number stroke → a darker tone or drop the numbers.
 
-**P1-8 · Mobile touch targets are small.** — ⚠️ PARTIAL (new zoom controls are 40 px; swatches 23 px and burger 22 px remain)
+**P1-8 · Mobile touch targets are small.** — ⚠️ PARTIAL (69 → 29 under 40 px; `.sw3` 28–31 px, `.logo` 36 px, `.cart-btn` 38 px remain)
 At 390 px, **69 interactive elements are under 40 px** in at least one dimension (mostly 32–38 px tall: pills, HUD buttons, quantity steppers, view toggles, logo). Two are genuinely tiny: colour swatches **23×23 px** (26 px when active) and the burger **22×28 px**. These pass the 24 px WCAG 2.5.8 minimum only via the spacing exception and fall well short of the 44 px guideline.
 *Fix:* mobile min-height 44 px on `.pill/.hud-btn/.sw3/.qty-btn/.view-toggle button`; burger 44×44.
 
-**P1-9 · Hero's primary CTA is below the fold at a common laptop size.**
+**P1-9 · Hero's primary CTA is below the fold at a common laptop size.** — ⚠️ PARTIAL (CTA now above the fold; the stats row sits on it)
 Hero is **1118 px** tall at 1440 px wide; "Start Designing" sits at y 858–915 and the stats at 961–1028. On a 1440×900 (and worse on 1366×768) the main CTA is cut off and the proof stats are invisible.
 *Fix:* reduce hero top padding (158 px) and/or the H1 size/line count so the CTA + one stat row sit above 900 px; drop the hero height to ~900 px.
 
@@ -146,7 +165,7 @@ Hero is **1118 px** tall at 1440 px wide; "Start Designing" sits at y 858–915 
 
 ### 🟡 P2 — Medium
 
-**P2-1 · The 3D control bar is bulky and covers the product.**
+**P2-1 · The 3D control bar is bulky and covers the product.** — ⚠️ PARTIAL (mobile collapsed to a 40 px scroll strip; desktop unchanged)
 Desktop: **178 px tall × 595 px wide, 3 rows**, centred at the bottom of the 700 px stage = **25.4%** of the stage. Mobile: **225 px tall × 312 px, 6 rows** = **37.5%** of the 600 px stage, and the colour row alone is 233 px wide. The product is partially dimmed behind a frosted panel.
 *Fix:* move the controls to a side panel on desktop (or a single scrollable row), and on mobile collapse them behind a "Customize" sheet/accordion so the hoodie gets the stage.
 
@@ -154,7 +173,7 @@ Desktop: **178 px tall × 595 px wide, 3 rows**, centred at the bottom of the 70
 `.studio` is 1429 px tall (driven by the control panel) but `.stage` is only **654 px** and sticks to the top, leaving ~775 px of empty cream space under the hoodie preview. The preview SVG (503 px) is also small relative to the column (595 px).
 *Fix:* make the stage fill the row height and scale the SVG up (or move some controls into the stage column).
 
-**P2-3 · Dialog/drawer semantics and focus.**
+**P2-3 · Dialog/drawer semantics and focus.** — ✅ FIXED
 `#sizeModal` has no `role="dialog"`/`aria-modal`, no focus trap and no initial focus (Escape and overlay-click do work). `#drawer` has no `role="dialog"`, no focus trap, no Escape-to-close, and focus stays on the page behind it. Body scroll is locked (good) but focus isn't managed.
 *Fix:* role/aria-modal, focus the panel on open, return focus on close, Escape closes the drawer.
 
@@ -240,16 +259,16 @@ No `og:image`, no `twitter:card`, no canonical URL, no JSON-LD (`Organization`/`
 |---|---|---|
 | Document height | 9,867 px | 16,057 px |
 | Horizontal overflow | none | none |
-| Hero height | 1,118 px | 1,391 px |
+| Hero height | 1,045 px | 1,330 px |
 | H1 size | 96 px | 46 px |
-| Primary CTA viewport position | y 858–915 (fold 900) ⚠️ | y 626–753 (fold 844) ✅ |
+| Primary CTA viewport position | y 797–854 (fold 900) ✅ | y 578–705 (fold 844) ✅ |
 | 3D stage / canvas | 1192×700 / 1190×698 | 342×600 / 340×598 |
-| 3D control bar | 595×178 (3 rows, 25.4 % of stage) | 312×225 (6 rows, 37.5 % of stage) |
-| 3D HUD | 1154×39 | 320×76 |
+| 3D control bar | 595×178 (3 rows, 25.4 % of stage) | 312×110 (40 px scroll strip + full-width Add) |
+| 3D HUD | 1154×39 | 320×40 (2 rows) |
 | 2D studio stage | 595×654 (775 px empty below) | 342×560 |
 | Control panel | 571×1429 | 342×1887 |
 | Min font size | 9.5 px | 9.5 px |
-| Targets < 40 px | – | 69 |
+| Targets < 40 px | – | 29 |
 | DOM nodes / inline CSS | 651 / 37.6 KB | 651 / 37.6 KB |
 | JS weight | three 1.27 MB + 18 KB + 33 KB | same |
 | Image weight | 1.44 MB (rendered at ~382×478 from 1752×2336) | same |
