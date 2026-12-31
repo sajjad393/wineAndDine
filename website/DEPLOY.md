@@ -5,8 +5,9 @@ This folder (`hoodlab-masterpiece/`) is a **complete static website**. It deploy
 ## Files
 | File | Purpose |
 |---|---|
-| `index.html` | The whole storefront (static hero, 3D viewer, 2D studio, cart, order form) |
+| `index.html` | The whole storefront (South Asian couple catwalk hero, 3D viewer, 2D studio, cart, order form) |
 | `hoodie3d.js` | 3D hoodie viewer (Three.js, locally bundled) |
+| `couple3d.js` | South Asian couple catwalk hero animation |
 | `vendor/three.module.min.js` | Local Three.js dependency for the 3D studio |
 | `images/model-*.jpg` | On-model photos |
 | `admin.html` | Orders dashboard (reads orders — see *Orders & Admin* below) |

@@ -73,14 +73,17 @@ def main():
                 expect(bad_alt == 0, f"images without alt: {bad_alt}")
             check("home/brand/links/images", t_home)
 
-            def t_static_hero():
-                expect(pg.locator("#hero3dCanvas").count() == 0, "hero 3D canvas still present")
-                expect(pg.locator('script[src="hero3d.js"]').count() == 0, "hero animation script still present")
-                for selector in (".hero-hoodie", ".chip", ".spin-badge svg", ".scroll-hint i", ".eyebrow i"):
-                    animation = pg.locator(selector).first.evaluate("e => getComputedStyle(e).animationName")
-                    expect(animation == "none", f"{selector} still animates: {animation}")
-                expect("5,400" in pg.locator(".hero-stats").inner_text(), "hero static count missing")
-            check("static hero (no 3D scene or animation)", t_static_hero)
+            def t_couple_hero():
+                pg.wait_for_function("document.querySelector('#coupleStage')?.dataset.ready === 'true'", timeout=15000)
+                expect(pg.locator("#coupleStage").get_attribute("data-characters") == "2", "couple character count missing")
+                expect(pg.locator("#coupleStage").get_attribute("data-animation") == "catwalk", "catwalk animation missing")
+                expect(pg.locator("#couple3dCanvas").count() == 1, "couple canvas missing")
+                expect(pg.locator("#hero3dCanvas").count() == 0, "old hero canvas still present")
+                first = pg.locator("#couple3dCanvas").screenshot()
+                pg.wait_for_timeout(350)
+                second = pg.locator("#couple3dCanvas").screenshot()
+                expect(first != second, "couple catwalk is not animating")
+            check("South Asian couple catwalk hero", t_couple_hero)
 
             def t_viewer():
                 pg.locator("#view3d").scroll_into_view_if_needed(); pg.wait_for_timeout(2200)
@@ -186,6 +189,8 @@ def main():
             mp.on("pageerror", lambda e: errors.append("mobile: " + str(e)))
             mp.goto(base + "/", wait_until="commit"); mp.wait_for_timeout(4500)
             def t_mobile():
+                mp.wait_for_function("document.querySelector('#coupleStage')?.dataset.ready === 'true'", timeout=15000)
+                expect(mp.locator("#coupleStage").get_attribute("data-characters") == "2", "mobile couple missing")
                 overflow = mp.evaluate("document.documentElement.scrollWidth")
                 expect(overflow <= 391, f"mobile horizontal overflow: {overflow}")
                 mp.locator(".stage3d-wrap").scroll_into_view_if_needed(); mp.wait_for_timeout(2200)
