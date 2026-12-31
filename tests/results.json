@@ -4,22 +4,27 @@
   "failed": 0,
   "checks": [
     {
-      "name": "home/brand/links/images",
+      "name": "home/brand/links/images/no-3D",
       "pass": true,
       "detail": ""
     },
     {
-      "name": "hero 3D canvas present",
+      "name": "real-photo presentation and local assets",
       "pass": true,
       "detail": ""
     },
     {
-      "name": "3D viewer interactions",
+      "name": "internal links",
       "pass": true,
       "detail": ""
     },
     {
-      "name": "2D studio text + qty sync",
+      "name": "photo studio text/style/colour/qty/placement/upload/Kids",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "collection retains four styles and maps correctly",
       "pass": true,
       "detail": ""
     },
@@ -39,12 +44,7 @@
       "detail": ""
     },
     {
-      "name": "P2 polish (contrast/icons/zipper)",
-      "pass": true,
-      "detail": ""
-    },
-    {
-      "name": "order enquiry form -> order saved",
+      "name": "order enquiry form -> order saved + WhatsApp",
       "pass": true,
       "detail": ""
     },
@@ -54,12 +54,12 @@
       "detail": ""
     },
     {
-      "name": "no JS page errors",
+      "name": "no JS/console errors",
       "pass": true,
       "detail": ""
     },
     {
-      "name": "mobile layout + 3D stage renders",
+      "name": "mobile layout + local photos",
       "pass": true,
       "detail": ""
     }

@@ -1,14 +1,12 @@
-# Wine&Dine® — Deploy Guide (Ready-to-Deploy Package)
+# Wine&Dine® — Deploy Guide (Static-Photo Release)
 
-This folder (`hoodlab-masterpiece/`) is a **complete static website**. It deploys as-is to Vercel, Netlify, Cloudflare Pages, or any static host. No build step.
+This folder (`website/`) contains a static-site release. It can deploy as-is to Vercel, Netlify, Cloudflare Pages, or any static host. No build step. **Release approval for the current photo set and draft was recorded from the user in Arena on 2026-12-31.**
 
 ## Files
 | File | Purpose |
 |---|---|
-| `index.html` | The whole storefront (hero 3D ad, 3D viewer, 2D studio, cart, order form) |
-| `hoodie3d.js` | 3D hoodie viewer (Three.js via CDN) |
-| `hero3d.js` | Hero background 3D ad animation |
-| `images/model-*.jpg` | On-model photos |
+| `index.html` | The static-photo storefront release (provisional stock-photo hero/showcase, photo studio, cart, order form) |
+| `images/model-*.jpg` | Provisional Pexels photography; independent representation/consent verification is undocumented (see `../docs/image-credits.md`) |
 | `admin.html` | Orders dashboard (reads orders — see *Orders & Admin* below) |
 | `vercel.json` | Vercel config (clean URLs + caching) |
 | `robots.txt`, `sitemap.xml`, `404.html` | SEO basics |
@@ -21,6 +19,10 @@ This folder (`hoodlab-masterpiece/`) is a **complete static website**. It deploy
 5. Note: the Vercel connector app must be turned **on** for this conversation before the agent can deploy via connector.
 
 ## Before going public (owner checklist)
+- [x] Release approval recorded from the user in Arena on 2026-12-31 for the current photo candidates and this static-photo draft; independent representation/consent verification remains undocumented (see `../docs/image-credits.md`).
+- [x] User approved commit, push, and deployment of this draft on 2026-12-31.
+- [x] Kids scope confirmed: retain the original 2D Kids fit illustration; no child photo candidate is used.
+- [x] Motion scope confirmed: remove all decorative CSS animations and transitions for the static presentation.
 - [ ] Replace the placeholder email `hello@winedine.pk` (footer + `WD_CONFIG.email` in `index.html`) with the real inbox.
 - [ ] Confirm WhatsApp number `923149783282` is the business WhatsApp Business number; set profile photo/catalogue in the WhatsApp Business app.
 - [ ] Update `https://winedine.pk/` URLs in `robots.txt` / `sitemap.xml` if the final domain differs.
@@ -39,13 +41,13 @@ This folder (`hoodlab-masterpiece/`) is a **complete static website**. It deploy
 Checkout messages state COD / JazzCash / EasyPaisa. Share the JazzCash/EasyPaisa number in the WhatsApp reply, verify the screenshot, then mark the order **Design Approved** in Admin. A payment gateway (Phase 4b) needs business registration — only when volume justifies it.
 
 ## Automated tests
-From the project root (`/home/user`):
+From the project root (`/home/user/wineAndDine`):
 ```
 python3 tests/run_tests.py
 ```
-Spins up a local server on port 8011 and runs the full Playwright suite (desktop + mobile): page load, 3D canvases, studio interactions, cart→order→admin flow, size chart, overflow and link checks. Exits non-zero on any failure. Optional env: `TEST_BASE_URL=http://localhost:8000` to test a deployed URL instead.
+Spins up a local server on port 8011 and runs the full Playwright suite (desktop + mobile): page load, local static photography, photo-studio interactions, cart→order→admin flow, size chart, overflow and link checks. Exits non-zero on any failure. Optional environment: `TEST_BASE_URL=http://localhost:8000` for an existing server and `CHROMIUM_EXECUTABLE=/path/to/chrome` for an existing browser binary.
 
 ## Local preview
 ```
-cd hoodlab-masterpiece && python3 -m http.server 8000 --bind 0.0.0.0
+cd website && python3 -m http.server 8000 --bind 0.0.0.0
 ```
